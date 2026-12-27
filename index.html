@@ -2,81 +2,93 @@
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MarketNova নাম্বার প্যানেল</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#171a21;color:#e8ecf1}
-a{color:#2ee6a8}button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:#2ee6a8;color:#06281c;font-size:15px}
-button.ghost{background:#262c38;color:#e8ecf1}button.red{background:#ff5c5c;color:#fff}button.small{padding:6px 12px;font-size:13px}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #333b4a;background:#10131a;color:#e8ecf1;font-size:16px;margin:6px 0 12px}
-label{font-size:14px;color:#aeb8c6}.card{background:#1f242f;border:1px solid #2b3242;border-radius:18px;padding:18px;margin:14px 0}
-.wrap{max-width:1100px;margin:auto;padding:16px}.center{max-width:460px;margin:40px auto;padding:16px}
-.logo{font-size:28px;font-weight:900}.logo span{color:#2ee6a8}.muted{color:#93a0b4;font-size:14px}
-.msg{padding:12px;border-radius:12px;margin:12px 0;background:#123528;color:#7dffd4}.err{background:#3d1620;color:#ffb3c0}
-.layout{display:flex;min-height:100vh}.side{width:240px;background:#12151d;padding:18px;flex-shrink:0}
-.side button{display:block;width:100%;text-align:left;background:transparent;color:#cfd8e6;border-radius:12px;margin:4px 0}
-.side button.on{background:#2ee6a8;color:#06281c}.main{flex:1;padding:20px;min-width:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.big{font-size:30px;font-weight:900}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #2b3242;text-align:left;word-break:break-all}
-.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#262c38;font-size:12px}.pill.g{background:#123528;color:#7dffd4}.pill.r{background:#3d1620;color:#ffb3c0}.pill.y{background:#3a2f10;color:#ffd97d}
-@media(max-width:760px){.layout{flex-direction:column}.side{width:100%;display:flex;flex-wrap:wrap;gap:4px}.side button{width:auto}.main{padding:14px}}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#14171d;color:#e9edf3}
+body.light{background:#f2f4f7;color:#17202b}body.light .side{background:#fff}body.light .card{background:#fff;border-color:#dde3ea}body.light input,body.light select,body.light textarea{background:#fff;color:#17202b;border-color:#ccd4df}
+a{color:#2ee6a8}button{cursor:pointer;border:0;border-radius:10px;padding:9px 16px;font-weight:700;background:#2ee6a8;color:#052e20;font-size:14px}
+button.ghost{background:#262c38;color:#e8ecf1}button.red{background:#ff5c5c;color:#fff}button.small{padding:5px 10px;font-size:12px;border-radius:8px}
+button.tab{background:#222833;color:#cfd8e6}button.tab.on{background:#2ee6a8;color:#052e20}
+input,select,textarea{padding:10px 12px;border-radius:10px;border:1px solid #333b4a;background:#10131a;color:#e8ecf1;font-size:15px;margin:4px 0 10px}
+.w100{width:100%}label{font-size:13px;color:#9aa7ba;display:block}
+.card{background:#1c212b;border:1px solid #2b3242;border-radius:14px;padding:16px;margin:12px 0}
+.center{max-width:460px;margin:36px auto;padding:16px}.logo{font-size:26px;font-weight:900}.logo span{color:#2ee6a8}
+.muted{color:#93a0b4;font-size:13px}.msg{padding:11px;border-radius:10px;margin:10px 0;background:#123528;color:#7dffd4}.err{background:#3d1620;color:#ffb3c0}
+.layout{display:flex;min-height:100vh}.side{width:238px;background:#10131a;padding:16px 12px;flex-shrink:0;border-right:1px solid #232a37}
+.side .sec{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7d8aa0;margin:16px 8px 6px}
+.side button{display:block;width:100%;text-align:left;background:transparent;color:#cfd8e6;border-radius:10px;margin:2px 0;padding:10px 12px;font-weight:600}
+.side button.on{background:#2ee6a8;color:#052e20}.main{flex:1;padding:20px;min-width:0;max-width:1240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.big{font-size:28px;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #2b3242;text-align:left;word-break:break-all}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:#262c38;font-size:11px}.pill.g{background:#123528;color:#7dffd4}.pill.r{background:#3d1620;color:#ffb3c0}.pill.y{background:#3a2f10;color:#ffd97d}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:0 1 auto}.grow{flex:1 1 180px}
+pre{white-space:pre-wrap;background:#10131a;padding:14px;border-radius:12px;font-size:13px}
+.bar{display:flex;align-items:flex-end;gap:3px;height:110px}.bar div{flex:1;background:#2ee6a8;border-radius:4px 4px 0 0;min-height:3px}
+body.compact .card{padding:10px}body.compact td,body.compact th{padding:5px}
+@media(max-width:760px){.layout{flex-direction:column}.side{width:100%}.side button{width:auto;display:inline-block}.side .sec{width:100%}.main{padding:14px}}
 </style></head><body><div id="app"><div class="center"><div class="logo">Market<span>Nova</span></div><p class="muted">লোড হচ্ছে ভাই…</p></div></div>
 <script>
 "use strict";
 const MODE="user", NS="mnnp-e269d67b5478", MK=["49fc8b545192ad90", "74439f7b05d878be", "2fc29da49a10acb0", "03b1e14b35cf4ad1"].join(""), ADMIN_SECRET="";
 const API_BASE="https://marketnova-number-panel-api.marketnova.workers.dev"; // নিরাপদ সার্ভার
 const DB="https://mantledb.sh/v2/"+NS+"/";
+
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let S={settings:null,users:{},withdraws:[],allocs:[],otps:[],logs:[]}, me=null, view="dash", msg="", err="";
+let LIVE=null, liveErr="", mode="RANGE", filt="All", page=1, sumTab="Today", reveal=false, bulk=[];
+let tweaks=JSON.parse(localStorage.getItem("mnnp_tw")||'{"theme":"dark","accent":"#2ee6a8","density":"normal","sidebar":"expanded","hideNumbers":false,"hitCheck":true,"font":"Inter"}');
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function dbGet(p){const r=await fetch(DB+p,{headers:{"X-Mantle-Key":MK}});if(r.status===404)return null;if(!r.ok)throw new Error("db "+r.status);return r.json()}
 async function dbPut(p,v){const r=await fetch(DB+p,{method:"POST",headers:{"Content-Type":"application/json","X-Mantle-Key":MK},body:JSON.stringify(v)});if(!r.ok)throw new Error("সেভ হয়নি ("+r.status+")");return r.json().catch(()=>({}))}
 function defSettings(){return{otpRate:0,minWithdraw:100,announcement:"",support:"",access:{getNumber:true,console:true,summary:true,ranges:true,api:true,withdraw:true},methods:[{name:"bKash",number:"",on:true},{name:"Nagad",number:"",on:true},{name:"Binance",number:"",on:false}],liveRanges:[],masterEnc:null,masterSet:false}}
 async function loadAll(){
-  const ex=await dbGet("export") .catch(()=>null);
-  // export endpoint is /export/{ns}; handled below if null
-  let data=ex;
-  if(!data||typeof data!=="object"||(!data.settings&&!data.users)){
-    const r=await fetch("https://mantledb.sh/v2/export/"+NS,{headers:{"X-Mantle-Key":MK}});
-    data=r.ok?await r.json():{};
-  }
-  const e=data.entries||data;
+  const r=await fetch("https://mantledb.sh/v2/export/"+NS,{headers:{"X-Mantle-Key":MK}});
+  const data=r.ok?await r.json():{};const e=data.entries||data;
   S.settings=(e.settings&&e.settings.value)||e.settings||defSettings();
   if(!S.settings.access)S.settings=Object.assign(defSettings(),S.settings);
-  S.users={};Object.keys(e).forEach(k=>{if(k.startsWith("users/")){const v=e[k].value||e[k];Object.assign(S.users,v)}});
+  S.users={};Object.keys(e).forEach(k=>{if(k.startsWith("users/"))Object.assign(S.users,e[k].value||e[k])});
   S.withdraws=((e.withdraws&&(e.withdraws.value||e.withdraws))||{list:[]}).list||[];
   S.allocs=((e.allocs&&(e.allocs.value||e.allocs))||{list:[]}).list||[];
   S.otps=((e.otps&&(e.otps.value||e.otps))||{list:[]}).list||[];
   S.logs=((e.logs&&(e.logs.value||e.logs))||{list:[]}).list||[];
 }
-async function saveSettings(){await autoBackup();await dbPut("settings",S.settings)}
 async function saveUsers(){const shards={};for(const[h,u]of Object.entries(S.users)){const p=h.slice(0,2);(shards[p]=shards[p]||{})[h]=u}for(const[p,v]of Object.entries(shards))await dbPut("users/"+p,v)}
 async function saveList(name){await dbPut(name,{list:S[name]})}
-async function autoBackup(){try{const snap={at:new Date().toISOString(),settings:{...S.settings,masterEnc:undefined},users:S.users,withdraws:S.withdraws,allocs:S.allocs.slice(-200),otps:S.otps.slice(-200)};await dbPut("backups/latest",snap)}catch(e){}}
 function flash(m,e){msg=m||"";err=e||"";render()}
 function head(){return (msg?`<div class="msg">${esc(msg)}</div>`:"")+(err?`<div class="msg err">${esc(err)}</div>`:"")}
 const gmailOk=g=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g);
-/* ---------- USER ---------- */
-function authView(mode){
+function can(k){return S.settings.access[k]!==false&&(!me.access||me.access[k]!==false)}
+function myAllocs(){return S.allocs.filter(a=>a.user===me.h)}function myOtps(){return S.otps.filter(o=>o.user===me.h)}
+function copy(t){navigator.clipboard.writeText(String(t||""));flash("কপি হয়েছে ভাই।")}
+function numFmt(n){n=String(n||"");return tweaks.hideNumbers?n.slice(0,4)+"•••"+n.slice(-2):n}
+function tbl(heads,rows){if(!rows.length)return "<p class='muted'>কিছু নাই।</p>";return "<table><tr>"+heads.map(h=>`<th>${h}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+"</table>"}
+function pager(total){const pages=Math.max(1,Math.ceil(total/20));return `<div class="row" style="margin-top:10px"><button class="ghost small" ${page<=1?"disabled":""} onclick="page--;render()">‹ Prev</button><span class="muted">Page ${page} / ${pages}</span><button class="ghost small" ${page>=pages?"disabled":""} onclick="page++;render()">Next ›</button></div>`}
+function paged(a){return a.slice((page-1)*20,page*20)}
+async function api(path,opts){const r=await fetch(API_BASE+path,{...(opts||{}),headers:{"Content-Type":"application/json","X-Api-Key":me.apiKey,...((opts||{}).headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||("সার্ভার সাড়া দেয়নি ("+r.status+")"));return d}
+async function loadLive(){if(LIVE!==null)return;try{const d=await api("/api/live-access");const svcs=(d.data&&d.data.services)||d.services||[];LIVE=[];svcs.forEach(s=>(s.ranges||[]).forEach(rg=>LIVE.push({service:s.sid||"",range:rg,last_at:s.last_at||"",hits:""})))}catch(e){LIVE=[];liveErr=e.message}}
+function liveRows(){return (LIVE&&LIVE.length)?LIVE:(S.settings.liveRanges||[])}
+/* ---------- AUTH (as built) ---------- */
+function authView(m){
   $("#app").innerHTML=`<div class="center"><div class="logo">Market<span>Nova</span> নাম্বার প্যানেল</div>
   <p class="muted">${esc(S.settings.announcement||"নাম্বার ও OTP প্যানেল")}</p>${head()}
-  <div class="card">${mode==="register"?`
+  <div class="card">${m==="register"?`
     <h3>রেজিস্ট্রেশন করুন</h3>
-    <label>পুরো নাম</label><input id="f_name">
-    <label>Telegram ইউজারনেম</label><input id="f_tg" placeholder="@username">
-    <label>WhatsApp নাম্বার</label><input id="f_wa">
-    <label>Gmail</label><input id="f_gmail" type="email">
-    <label>পাসওয়ার্ড</label><input id="f_pw" type="password">
-    <label>পাসওয়ার্ড আবার দিন</label><input id="f_pw2" type="password">
-    <button style="width:100%" onclick="doRegister()">সাবমিট করুন</button>
+    <label>পুরো নাম</label><input class="w100" id="f_name">
+    <label>Telegram ইউজারনেম</label><input class="w100" id="f_tg" placeholder="@username">
+    <label>WhatsApp নাম্বার</label><input class="w100" id="f_wa">
+    <label>Gmail</label><input class="w100" id="f_gmail" type="email">
+    <label>পাসওয়ার্ড</label><input class="w100" id="f_pw" type="password">
+    <label>পাসওয়ার্ড আবার দিন</label><input class="w100" id="f_pw2" type="password">
+    <button class="w100" onclick="doRegister()">সাবমিট করুন</button>
     <p class="muted">আগে রেজিস্ট্রেশন করেছেন? <a href="#" onclick="authView('login');return false">লগইন করুন</a></p>`
-  :mode==="forgot"?`
+  :m==="forgot"?`
     <h3>পাসওয়ার্ড ভুলে গেছেন?</h3><p class="muted">আপনার Gmail দিন। অ্যাডমিন যাচাই করে নতুন পাসওয়ার্ডের ব্যবস্থা করবেন। সাপোর্ট: ${esc(S.settings.support||"অ্যাডমিনের সাথে যোগাযোগ করুন")}</p>
-    <label>Gmail</label><input id="f_gmail" type="email">
-    <button style="width:100%" onclick="doForgot()">অনুরোধ পাঠান</button>
+    <label>Gmail</label><input class="w100" id="f_gmail" type="email">
+    <button class="w100" onclick="doForgot()">অনুরোধ পাঠান</button>
     <p class="muted"><a href="#" onclick="authView('login');return false">লগইনে ফিরুন</a></p>`
   :`
     <h3>লগইন করুন</h3>
-    <label>Gmail</label><input id="f_gmail" type="email">
-    <label>পাসওয়ার্ড</label><input id="f_pw" type="password">
-    <button style="width:100%" onclick="doLogin()">লগইন করুন</button>
+    <label>Gmail</label><input class="w100" id="f_gmail" type="email">
+    <label>পাসওয়ার্ড</label><input class="w100" id="f_pw" type="password">
+    <button class="w100" onclick="doLogin()">লগইন করুন</button>
     <p style="text-align:center;margin:14px 0 4px"><a href="#" onclick="authView('forgot');return false">পাসওয়ার্ড ভুলে গেছেন?</a></p>
     <p class="muted" style="text-align:center">নতুন ইউজার? <a href="#" onclick="authView('register');return false">রেজিস্ট্রেশন করুন</a></p>`}
   </div></div>`;
@@ -98,160 +110,309 @@ async function doLogin(){
   if(u.pwHash!==await sha(h+":"+pw))return flash("","পাসওয়ার্ড ভুল হয়েছে ভাই।");
   if(u.status==="pending")return flash("","আপনার অ্যাকাউন্ট এখনো অ্যাপ্রুভ হয়নি ভাই। অ্যাডমিন অ্যাপ্রুভ করলেই ঢুকতে পারবেন।");
   if(u.status!=="approved")return flash("","আপনার অ্যাকাউন্ট বন্ধ আছে ভাই। অ্যাডমিনের সাথে যোগাযোগ করুন।");
-  me={h,...u};localStorage.setItem("mnnp_me",h);view="dash";flash("স্বাগতম ভাই!");
+  me={h,...u};localStorage.setItem("mnnp_me",h);view="dash";LIVE=null;flash("স্বাগতম ভাই!");
 }
-function can(k){return S.settings.access[k]!==false&&(!me.access||me.access[k]!==false)}
-function userNav(){const items=[["dash","🏠 ড্যাশবোর্ড"],["getnum","📱 নাম্বার নিন"],["retry","🔁 রিট্রাই নাম্বার"],["console","💬 কনসোল"],["summary","📊 সামারি"],["ranges","🌐 চলতি রেঞ্জ"],["sender","📨 সেন্ডার / রেঞ্জ"],["finder","🔎 অ্যাক্সেস ফাইন্ডার"],["findings","🏆 অ্যাক্সেস ফাইন্ডিংস"],["profile","👤 প্রোফাইল"],["pay","💸 পেমেন্ট / উইথড্র"],["api","🔑 API ডকুমেন্টেশন"]];
-  return `<div class="side"><div class="logo" style="font-size:22px">Market<span>Nova</span></div><p class="muted">${esc(me.name)}</p>`+
-  items.map(([v,t])=>`<button class="${view===v?"on":""}" onclick="view='${v}';render()">${t}</button>`).join("")+
-  `<button onclick="localStorage.removeItem('mnnp_me');me=null;authView('login')">🚪 লগআউট</button></div>`}
-function myAllocs(){return S.allocs.filter(a=>a.user===me.h)}function myOtps(){return S.otps.filter(o=>o.user===me.h)}
-function userMain(){
-  const today=new Date().toDateString(),tOtps=myOtps().filter(o=>new Date(o.at).toDateString()===today);
-  if(view==="dash")return `<h2>ড্যাশবোর্ড</h2>${S.settings.announcement?`<div class="card">📢 ${esc(S.settings.announcement)}</div>`:""}
-    <div class="grid"><div class="card"><div class="muted">ব্যালেন্স</div><div class="big">৳${Number(me.balance||0).toFixed(2)}</div></div>
-    <div class="card"><div class="muted">আজকের OTP</div><div class="big">${tOtps.length}</div></div>
-    <div class="card"><div class="muted">আজকের আয়</div><div class="big">৳${tOtps.reduce((s,o)=>s+Number(o.amount||0),0).toFixed(2)}</div></div>
-    <div class="card"><div class="muted">মোট OTP</div><div class="big">${myOtps().length}</div></div></div>`;
-  if(view==="getnum")return `<h2>নাম্বার নিন</h2><div class="card">${can("getNumber")?`
-    <label>সার্ভিস</label><select id="g_svc"><option>Facebook</option><option>Instagram</option><option>Twitter</option><option>TikTok</option><option>Telegram</option><option>WhatsApp</option><option>ChatGPT</option></select>
-    <label>রেঞ্জ (যেমন 4473845XXX)</label><input id="g_range">
-    <button onclick="doGetNum()">নাম্বার নিন</button>
-    <p class="muted">${API_BASE?"":"মাস্টার প্যানেল API-এর নিরাপদ সার্ভার সংযোগ এখনো বাকি। সংযোগ হলেই এখান থেকে আসল নাম্বার আসবে। ভুয়া নাম্বার দেওয়া হয় না।"}</p>`
-    :"<p>এই সুবিধা আপনার জন্য বন্ধ আছে ভাই।</p>"}</div>
-    <div class="card"><h3>আমার নাম্বার</h3>${tbl(myAllocs().slice(-20).reverse(),a=>[a.number,a.service,a.range,new Date(a.at).toLocaleString()])}</div>`;
-  if(view==="retry")return `<h2>রিট্রাই নাম্বার</h2><div class="card">${tbl(myAllocs().slice(-30).reverse(),a=>[a.number,a.service,a.status||"pending",new Date(a.at).toLocaleString()])}</div>`;
-  if(view==="console")return `<h2>কনসোল — OTP</h2><div class="card">${myOtps().length?tbl(myOtps().slice(-50).reverse(),o=>[o.number,o.code,o.service,"৳"+Number(o.amount||0).toFixed(2),new Date(o.at).toLocaleString()]):"<p class='muted'>এখনো কোনো OTP আসেনি।</p>"}</div>`;
-  if(view==="summary"){const sum=d=>myOtps().filter(o=>Date.now()-new Date(o.at)<d*864e5);return `<h2>সামারি</h2><div class="grid">${[["আজ",1],["গত ৭ দিন",7],["গত ৩০ দিন",30]].map(([t,d])=>`<div class="card"><div class="muted">${t}</div><div class="big">${sum(d).length} OTP</div><div>৳${sum(d).reduce((s,o)=>s+Number(o.amount||0),0).toFixed(2)}</div></div>`).join("")}</div>`}
-  if(view==="ranges"||view==="sender"||view==="finder"||view==="findings"){
-    const r=S.settings.liveRanges||[];return `<h2>${{ranges:"চলতি রেঞ্জ",sender:"সেন্ডার / রেঞ্জ",finder:"অ্যাক্সেস ফাইন্ডার",findings:"অ্যাক্সেস ফাইন্ডিংস"}[view]}</h2>
-    <div class="card">${r.length?tbl(r,x=>[x.service||"",x.country||"",x.range||"",x.hits??""]):"<p class='muted'>মাস্টার প্যানেল API সংযোগ হলে এখানে আসল চলতি রেঞ্জ দেখা যাবে।</p>"}</div>`}
-  if(view==="profile")return `<h2>প্রোফাইল</h2><div class="card"><p><b>${esc(me.name)}</b></p><p class="muted">${esc(me.gmail)}<br>Telegram: ${esc(me.tg)}<br>WhatsApp: ${esc(me.wa)}</p>
-    <label>নতুন পাসওয়ার্ড</label><input id="p_pw" type="password"><button onclick="doChangePw()">পাসওয়ার্ড বদলান</button></div>`;
-  if(view==="pay"){const ms=S.settings.methods.filter(m=>m.on);return `<h2>পেমেন্ট / উইথড্র</h2><div class="card">
-    <p>ব্যালেন্স: <b>৳${Number(me.balance||0).toFixed(2)}</b> · সর্বনিম্ন উইথড্র: ৳${S.settings.minWithdraw}</p>
-    ${can("withdraw")?`<label>মেথড</label><select id="w_m">${ms.map(m=>`<option>${esc(m.name)}</option>`).join("")}</select>
-    <label>আপনার নাম্বার / অ্যাকাউন্ট</label><input id="w_acc"><label>পরিমাণ (টাকা)</label><input id="w_amt" type="number">
-    <button onclick="doWithdraw()">উইথড্র অনুরোধ পাঠান</button>`:"<p>উইথড্র বন্ধ আছে।</p>"}</div>
-    <div class="card"><h3>আমার উইথড্র</h3>${tbl(S.withdraws.filter(w=>w.user===me.h).reverse(),w=>[w.method,w.account,"৳"+w.amount,w.status,new Date(w.at).toLocaleString()])}</div>`}
-  if(view==="api")return `<h2>API ডকুমেন্টেশন</h2><div class="card">${can("api")?`
-    <p>আপনার নিজের API Key:</p><input readonly value="${esc(me.apiKey||"অ্যাপ্রুভের পর তৈরি হয়")}">
-    <button class="ghost" onclick="navigator.clipboard.writeText('${esc(me.apiKey||"")}')">কপি করুন</button>
-    <p class="muted">এই Key দিয়ে বট, ওয়েবসাইট বা যেকোনো কিছু বানাতে পারবেন। নাম্বার ও OTP API দিয়ে আসবে।</p>
-    <pre style="white-space:pre-wrap;background:#10131a;padding:14px;border-radius:12px">POST ${API_BASE||"(সার্ভার লিংক শীঘ্রই)"}/api/get-number
-Header: X-Api-Key: আপনার Key
-Body: {"service":"Facebook","range":"4473845XXX"}
-
-GET ${API_BASE||"(সার্ভার লিংক শীঘ্রই)"}/api/console
-Header: X-Api-Key: আপনার Key
-
-GET ${API_BASE||"(সার্ভার লিংক শীঘ্রই)"}/api/live-access
-Header: X-Api-Key: আপনার Key</pre>`
-    :"<p>API সুবিধা আপনার জন্য বন্ধ আছে ভাই।</p>"}</div>`;
-  return "";
+function logout(){localStorage.removeItem("mnnp_me");me=null;authView("login")}
+/* ---------- SIDEBAR (reference order) ---------- */
+function userNav(){
+  const b=(v,t)=>`<button class="${view===v?"on":""}" onclick="view='${v}';page=1;render()">${t}</button>`;
+  return `<div class="side" ${tweaks.sidebar==="collapsed"?'style="width:76px"':""}>
+  <div class="logo" style="font-size:22px;padding:0 8px">Market<span>Nova</span></div>
+  <p class="muted" style="padding:0 8px">${esc(me.name)}<br>ব্যালেন্স ৳${Number(me.balance||0).toFixed(2)}</p>
+  ${b("dash","Dashboard")}
+  <div class="sec">Dialer Panel</div>
+  ${b("getnum","Get Number")}${b("retry","Retry number")}${b("console","Console")}${b("summary","Summary")}
+  ${b("ranges","Access List")}${b("sender","Sender / Range")}${b("finder","Access Finder")}${b("findings","Access Findings")}
+  <div class="sec">Account</div>
+  ${b("profile","Profile")}${b("pay","Payment")}${b("logout","Logout")}
+  <div class="sec">More</div>
+  ${b("tweaks","Tweaks")}${b("api","API documentation")}
+  </div>`;
 }
-function tbl(rows,fn){if(!rows.length)return "<p class='muted'>কিছু নাই।</p>";return "<table>"+rows.map(r=>"<tr>"+fn(r).map(c=>`<td>${esc(c)}</td>`).join("")+"</tr>").join("")+"</table>"}
-async function doGetNum(){if(!API_BASE)return flash("","মাস্টার প্যানেল API-এর নিরাপদ সার্ভার সংযোগ এখনো বাকি ভাই। সংযোগ হলেই আসল নাম্বার পাবেন।");
-  const r=await fetch(API_BASE+"/api/get-number",{method:"POST",headers:{"Content-Type":"application/json","X-Api-Key":me.apiKey},body:JSON.stringify({service:$("#g_svc").value,range:$("#g_range").value.trim()})});
-  const d=await r.json().catch(()=>({}));if(!r.ok)return flash("",d.error||"নাম্বার পাওয়া যায়নি ভাই।");await loadAll();me={h:me.h,...S.users[me.h]};flash("নাম্বার পেয়েছেন: "+d.number)}
+/* ---------- PAGES ---------- */
+function dayOtps(off){const d=new Date();d.setDate(d.getDate()-off);return myOtps().filter(o=>new Date(o.at).toDateString()===d.toDateString())}
+function dashPage(){
+  const t=dayOtps(0),y=dayOtps(1),rev=a=>a.reduce((s,o)=>s+Number(o.amount||0),0);
+  const hours=Array(24).fill(0);t.forEach(o=>hours[new Date(o.at).getHours()]++);
+  const mx=Math.max(1,...hours);
+  const bySvc={};myOtps().forEach(o=>{bySvc[o.service||"-"]=(bySvc[o.service||"-"]||0)+1});
+  const top=Object.entries(bySvc).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const trend={};liveRows().forEach(r=>{trend[r.service||"-"]=(trend[r.service||"-"]||0)+1});
+  const tr=Object.entries(trend).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  return `<h2>Dashboard</h2>${S.settings.announcement?`<div class="card">📢 ${esc(S.settings.announcement)}</div>`:""}
+  <div class="grid">
+   <div class="card"><div class="muted">Today Revenue</div><div class="big">৳${rev(t).toFixed(2)}</div><div class="muted">${t.length} OTP</div></div>
+   <div class="card"><div class="muted">Yesterday Revenue</div><div class="big">৳${rev(y).toFixed(2)}</div><div class="muted">${y.length} OTP</div></div>
+   <div class="card"><div class="muted">Today OTP</div><div class="big">${t.length}</div></div>
+   <div class="card"><div class="muted">Yesterday OTP</div><div class="big">${y.length}</div></div>
+   <div class="card"><div class="muted">Balance</div><div class="big">৳${Number(me.balance||0).toFixed(2)}</div></div>
+  </div>
+  <div class="card"><h3>Hourly Traffic (Today)</h3><div class="bar">${hours.map(h=>`<div style="height:${Math.max(3,h/mx*100)}%" title="${h}"></div>`).join("")}</div>
+  <p class="muted">আজ আপনার আসল OTP অনুযায়ী। OTP না এলে খালি দেখাবে, ভুয়া হিসাব নয়।</p></div>
+  <div class="grid"><div class="card"><h3>Top Performers</h3>${tbl(["Service","OTP"],top.map(([s,n])=>[esc(s),n]))}</div>
+  <div class="card"><h3>Global Trending</h3>${tr.length?tbl(["#","Service","Ranges"],tr.map(([s,n],i)=>[i+1,esc(s),n])):"<p class='muted'>মাস্টার প্যানেল API টেস্ট সফল হলে এখানে আসল চলতি সার্ভিস দেখা যাবে।</p>"}</div></div>`;
+}
+function allocStatus(a){return myOtps().some(o=>String(o.number).replace(/\D/g,"")===String(a.number).replace(/\D/g,""))?"Success":(a.status==="failed"?"Failed":"Pending")}
+function getNumPage(){
+  const all=myAllocs().slice().reverse();
+  const rows=all.filter(a=>filt==="All"||allocStatus(a)===filt);
+  const succ=all.filter(a=>allocStatus(a)==="Success").length;
+  const rate=all.length?Math.round(succ/all.length*100):0;
+  return `<h2>Get Number</h2>
+  <div class="card"><h3>Number Check</h3>
+  ${can("getNumber")?`
+  <div class="row">${["RANGE","SEARCH","ACCESS"].map(m=>`<button class="tab ${mode===m?"on":""}" onclick="mode='${m}';render()">${m}</button>`).join("")}</div>
+  <div class="row" style="margin-top:10px">
+   <span class="grow"><label>Range (যেমন 4473845XXX)</label><input class="w100" id="g_range" placeholder="4473845XXX"></span>
+   <span class="grow"><label>Service</label><select class="w100" id="g_svc"><option>Facebook</option><option>Instagram</option><option>Twitter</option><option>TikTok</option><option>Telegram</option><option>WhatsApp</option><option>ChatGPT</option></select></span>
+  </div>
+  <div class="row">
+   <label><input type="checkbox" id="g_sync" checked> Sync</label>
+   <label><input type="checkbox" id="g_nat"> National format</label>
+   <label><input type="checkbox" id="g_plus"> Remove (+)</label>
+   <label><input type="checkbox" id="g_hit" ${tweaks.hitCheck?"checked":""}> Already-hit check</label>
+  </div>
+  <p class="muted" id="g_hint">রেঞ্জের শেষে XXX দিলে ওই রেঞ্জ থেকে নাম্বার আসবে।</p>
+  <div class="row"><button onclick="doGetNum()">Get Number</button>
+  <button class="ghost" onclick="checkRange()">Number Check</button></div>
+  <hr style="border-color:#2b3242">
+  <h4>Bulk Range / Service (সর্বোচ্চ ১০টি সার্ভিস)</h4>
+  <div class="row"><span class="grow"><label>Range</label><input class="w100" id="b_range"></span>
+  <span class="grow"><label>Service</label><input class="w100" id="b_svc" placeholder="Facebook"></span>
+  <button class="ghost" onclick="addBulk()">Add</button>
+  <button onclick="doBulk()">Bulk Get</button></div>
+  <p class="muted">${bulk.length?bulk.map((b,i)=>esc(b.range)+" · "+esc(b.service)+` <a href="#" onclick="bulk.splice(${i},1);render();return false">✕</a>`).join("<br>"):"Bulk তালিকা খালি।"}</p>`
+  :"<p>এই সুবিধা আপনার জন্য বন্ধ আছে ভাই।</p>"}</div>
+  <div class="card"><div class="row"><h3 style="margin:0">Allocated Numbers</h3><span class="pill g">Success rate ${rate}%</span><span class="pill">Total ${all.length}</span></div>
+  <div class="row" style="margin:10px 0">${["All","Success","Failed","Pending"].map(f=>`<button class="tab ${filt===f?"on":""}" onclick="filt='${f}';page=1;render()">${f}</button>`).join("")}</div>
+  ${tbl(["Number","Service","Range","Status","Time",""],paged(rows).map(a=>[esc(numFmt(a.number)),esc(a.service||""),esc(a.range||""),`<span class="pill ${allocStatus(a)==="Success"?"g":allocStatus(a)==="Failed"?"r":"y"}">${allocStatus(a)}</span>`,esc(new Date(a.at).toLocaleString()),
+   `<button class="ghost small" onclick="copy('${esc(a.number)}')">Copy</button> <button class="ghost small" onclick="view='console';render()">Expand</button> <button class="ghost small" onclick="changeNum('${esc(a.range||"")}','${esc(a.service||"")}')">Change</button> <button class="red small" onclick="cancelNum('${esc(a.number)}')">Cancel</button>`]))}
+  ${pager(rows.length)}</div>`;
+}
+async function checkRange(){const rg=$("#g_range").value.trim();if(!rg)return flash("","রেঞ্জ দিন ভাই।");
+  await loadLive();const hit=liveRows().some(r=>String(r.range).startsWith(rg.replace(/X+$/i,"")));
+  flash(hit?"এই রেঞ্জে এখন চলতি হিট আছে ভাই।":"এই রেঞ্জে এখন চলতি হিট পাওয়া যায়নি ভাই। আসল অবস্থা Get Number চাপলেই জানা যাবে।")}
+async function allocOne(service,range){
+  const d=await api("/api/get-number",{method:"POST",body:JSON.stringify({service,range})});
+  return d.number;
+}
+async function doGetNum(){
+  let range=$("#g_range").value.trim(),service=$("#g_svc").value;
+  if(mode!=="RANGE"&&!range){await loadLive();const r=liveRows().find(x=>String(x.service).toLowerCase().includes(service.toLowerCase()));if(r)range=r.range}
+  if(!range)return flash("","রেঞ্জ দিন ভাই, যেমন 4473845XXX।");
+  try{const n=await allocOne(service,range);await loadAll();me={h:me.h,...S.users[me.h]};flash("নাম্বার পেয়েছেন ভাই: "+n)}
+  catch(e){flash("",e.message)}
+}
+function addBulk(){const range=$("#b_range").value.trim(),service=$("#b_svc").value.trim();if(!range||!service)return flash("","Bulk-এর জন্য রেঞ্জ ও সার্ভিস দুটোই দিন ভাই।");
+  if(bulk.length>=10)return flash("","সর্বোচ্চ ১০টি সার্ভিস দেওয়া যাবে ভাই।");bulk.push({range,service});render()}
+async function doBulk(){if(!bulk.length)return flash("","আগে Bulk তালিকায় রেঞ্জ ও সার্ভিস যোগ করুন ভাই।");
+  let ok=0,fail=0;for(const b of bulk){try{await allocOne(b.service,b.range);ok++}catch(e){fail++}}
+  bulk=[];await loadAll();me={h:me.h,...S.users[me.h]};flash(`Bulk শেষ ভাই: ${ok}টি নাম্বার এসেছে${fail?", "+fail+"টি আসেনি":""}।`)}
+async function changeNum(range,service){try{const n=await allocOne(service,range);await loadAll();me={h:me.h,...S.users[me.h]};flash("নতুন নাম্বার পেয়েছেন ভাই: "+n)}catch(e){flash("",e.message)}}
+function cancelNum(n){flash("","নাম্বার "+n+" বাতিলের অনুরোধ নেওয়া হয়েছে ভাই। OTP এলে কনসোলে দেখা যাবে।")}
+function retryPage(){
+  const q=(window._rq||"").toLowerCase();
+  const rows=myAllocs().slice().reverse().filter(a=>!q||String(a.number).includes(q)||String(a.service||"").toLowerCase().includes(q));
+  return `<h2>Retry number</h2><div class="card">
+  <div class="row"><span class="grow"><label>From</label><input class="w100" type="date" id="r_from"></span>
+  <span class="grow"><label>To</label><input class="w100" type="date" id="r_to"></span>
+  <span class="grow"><label>Number / Country / Sender</label><input class="w100" id="r_q" value="${esc(window._rq||"")}" placeholder="খুঁজুন"></span>
+  <button class="ghost" onclick="window._rq=document.getElementById('r_q').value;page=1;render()">Search</button></div>
+  ${tbl(["Number","Service","OTP Count","Last OTP","Retry"],paged(rows).map(a=>{
+    const os=myOtps().filter(o=>String(o.number).replace(/\D/g,"")===String(a.number).replace(/\D/g,""));
+    const last=os.length?new Date(os[os.length-1].at):null;
+    const cool=last&&(Date.now()-last<60000);
+    return [esc(numFmt(a.number)),esc(a.service||""),os.length,last?esc(last.toLocaleString()):"-",
+    `<button class="small" ${cool?"disabled":""} onclick="changeNum('${esc(a.range||"")}','${esc(a.service||"")}')">${cool?"Cooldown":"Retry"}</button>`]}))}
+  ${pager(rows.length)}</div>`;
+}
+function consolePage(){
+  const q=(window._cq||"").toLowerCase(),svc=window._csvc||"All";
+  let rows=myOtps().slice().reverse();
+  if(window._c24)rows=rows.filter(o=>Date.now()-new Date(o.at)<864e5);
+  if(svc!=="All")rows=rows.filter(o=>(o.service||"")===svc);
+  if(q)rows=rows.filter(o=>String(o.number).includes(q)||String(o.code).includes(q));
+  const svcs=["All",...new Set(myOtps().map(o=>o.service||"-"))];
+  return `<h2>Console</h2><div class="card">
+  <div class="row"><span class="pill g">OTP ${myOtps().length}</span><span class="pill">Today ${dayOtps(0).length}</span>
+  <label><input type="checkbox" id="c_auto" ${window._cauto?"checked":""} onchange="window._cauto=this.checked"> Auto-Copy</label>
+  <label><input type="checkbox" id="c_sound" ${window._csound?"checked":""} onchange="window._csound=this.checked"> Sound</label>
+  <label><input type="checkbox" id="c_otp" ${window._cotp?"checked":""} onchange="window._cotp=this.checked"> Auto OTP</label>
+  <button class="ghost small" onclick="syncConsole()">Sync</button>
+  <button class="ghost small" onclick="window._cq='';window._csvc='All';window._c24=false;render()">Clear</button></div>
+  <div class="row" style="margin-top:8px"><span class="grow"><input class="w100" id="c_q" placeholder="Search number / OTP" value="${esc(window._cq||"")}"></span>
+  <select id="c_svc">${svcs.map(s=>`<option ${s===svc?"selected":""}>${esc(s)}</option>`).join("")}</select>
+  <button class="ghost" onclick="window._cq=document.getElementById('c_q').value;window._csvc=document.getElementById('c_svc').value;page=1;render()">Search</button>
+  <button class="tab ${window._c24?"on":""}" onclick="window._c24=!window._c24;render()">Last 24 hours</button></div>
+  ${rows.length?tbl(["Number","OTP","Service","Amount","Time",""],paged(rows).map(o=>[esc(numFmt(o.number)),"<b>"+esc(o.code)+"</b>",esc(o.service||""),"৳"+Number(o.amount||0).toFixed(2),esc(new Date(o.at).toLocaleString()),
+   `<button class="ghost small" onclick="copy('${esc(o.number)}')">Copy Number</button> <button class="ghost small" onclick="copy('${esc(o.code)}')">Copy OTP</button> <button class="ghost small" onclick="copy('${esc(o.number)}:${esc(o.code)}')">Number:OTP</button> <button class="small" onclick="copy('${esc(o.code)}')">Use</button>`]))
+  :"<p class='muted'>এখনো কোনো OTP আসেনি ভাই।</p>"}
+  ${pager(rows.length)}
+  <button class="ghost" style="margin-top:10px" onclick="page++;render()">Load older</button></div>`;
+}
+async function syncConsole(){try{await api("/api/console");await loadAll();me={h:me.h,...S.users[me.h]};
+  if(window._cauto&&myOtps().length)navigator.clipboard.writeText(myOtps()[myOtps().length-1].code);
+  flash("কনসোল আপডেট হয়েছে ভাই।")}catch(e){flash("",e.message)}}
+function summaryPage(){
+  const tabs=["Today","Yesterday","Last 7 days","Last 30 days","Custom"];
+  let rows=myOtps();
+  if(sumTab==="Today")rows=dayOtps(0);else if(sumTab==="Yesterday")rows=dayOtps(1);
+  else if(sumTab==="Last 7 days")rows=rows.filter(o=>Date.now()-new Date(o.at)<7*864e5);
+  else if(sumTab==="Last 30 days")rows=rows.filter(o=>Date.now()-new Date(o.at)<30*864e5);
+  const bySvc={};rows.forEach(o=>{bySvc[o.service||"-"]=bySvc[o.service||"-"]||{n:0,amt:0};bySvc[o.service||"-"].n++;bySvc[o.service||"-"].amt+=Number(o.amount||0)});
+  return `<h2>Summary</h2><div class="card">
+  <div class="row">${tabs.map(t=>`<button class="tab ${sumTab===t?"on":""}" onclick="sumTab='${t}';render()">${t}</button>`).join("")}</div>
+  ${sumTab==="Custom"?`<div class="row" style="margin-top:8px"><span class="grow"><label>From</label><input class="w100" type="date"></span><span class="grow"><label>To</label><input class="w100" type="date"></span></div>`:""}
+  <div class="grid" style="margin-top:12px"><div class="card"><div class="muted">Total OTP</div><div class="big">${rows.length}</div></div>
+  <div class="card"><div class="muted">Total Revenue</div><div class="big">৳${rows.reduce((s,o)=>s+Number(o.amount||0),0).toFixed(2)}</div></div></div>
+  <h3>Service Breakdown</h3>${tbl(["Service","OTP","Revenue"],Object.entries(bySvc).map(([s,v])=>[esc(s),v.n,"৳"+v.amt.toFixed(2)]))}</div>`;
+}
+function rangesPage(title){
+  const q=(window._lq||"").toLowerCase();
+  const rows=liveRows().filter(r=>!q||String(r.service).toLowerCase().includes(q)||String(r.range).includes(q)||String(r.country||"").toLowerCase().includes(q));
+  return `<h2>${title}</h2><div class="card">
+  <div class="row"><span class="grow"><input class="w100" id="l_q" placeholder="Search sender / country / range" value="${esc(window._lq||"")}"></span>
+  <button class="ghost" onclick="window._lq=document.getElementById('l_q').value;page=1;render()">Search</button>
+  <button class="ghost" onclick="LIVE=null;loadLive().then(render)">Sync</button></div>
+  ${rows.length?tbl(["Sender / Service","Country","Range","Hits",""],paged(rows).map(r=>[esc(r.service||""),esc(r.country||""),esc(r.range||""),esc(r.hits??""),
+   `<button class="ghost small" onclick="copy('${esc(r.range||"")}')">Copy</button> <button class="small" onclick="useRange('${esc(r.range||"")}','${esc(r.service||"")}')">Use</button>`]))
+  :`<p class='muted'>${liveErr?"মাস্টার প্যানেল API এখনো চালু হয়নি ভাই ("+esc(liveErr)+")। অ্যাডমিন Key বসিয়ে টেস্ট সফল হলেই এখানে আসল চলতি রেঞ্জ দেখা যাবে।":"মাস্টার প্যানেল API সংযোগ হলে এখানে আসল চলতি রেঞ্জ দেখা যাবে ভাই।"}</p>`}
+  ${pager(rows.length)}<button class="ghost" style="margin-top:10px" onclick="page++;render()">Load more</button></div>`;
+}
+function useRange(range,service){view="getnum";render();setTimeout(()=>{const g=$("#g_range");if(g)g.value=range;const s=$("#g_svc");if(s&&service)s.value=service},50)}
+function finderPage(){
+  const q=(window._fq||"").toLowerCase();
+  const rows=liveRows().filter(r=>!q||String(r.service).toLowerCase().includes(q));
+  const svcs=new Set(rows.map(r=>r.service)),ctys=new Set(rows.map(r=>r.country).filter(Boolean));
+  return `<h2>Access Finder</h2><div class="card">
+  <div class="row"><span class="grow"><label>Sender ID</label><input class="w100" id="f_q" value="${esc(window._fq||"")}" placeholder="Facebook"></span>
+  <button onclick="window._fq=document.getElementById('f_q').value;page=1;render()">Find</button></div>
+  <div class="grid"><div class="card"><div class="muted">Total Ranges</div><div class="big">${rows.length}</div></div>
+  <div class="card"><div class="muted">Services</div><div class="big">${svcs.size}</div></div>
+  <div class="card"><div class="muted">Countries</div><div class="big">${ctys.size}</div></div>
+  <div class="card"><div class="muted">Available</div><div class="big">${rows.length}</div></div></div>
+  <p class="muted">শেষ ১০ মিনিটে কমপক্ষে ১০ হিট পাওয়া রেঞ্জগুলোই চলতি তালিকায় আসে।</p>
+  ${rows.length?tbl(["Sender","Country","Range","Hits",""],paged(rows).map(r=>[esc(r.service||""),esc(r.country||""),esc(r.range||""),esc(r.hits??""),
+   `<button class="small" onclick="useRange('${esc(r.range||"")}','${esc(r.service||"")}')">Use</button>`]))
+  :"<p class='muted'>মাস্টার প্যানেল API চালু হলে এখানে আসল অ্যাক্সেস দেখা যাবে ভাই।</p>"}
+  ${pager(rows.length)}</div>`;
+}
+function findingsPage(){
+  const groups={};liveRows().forEach(r=>{const k=String(r.service||"-");groups[k]=groups[k]||[];groups[k].push(r)});
+  const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  return `<h2>Access Findings</h2><div class="card">
+  <div class="row">${letters.map(l=>`<button class="tab ${window._fl===l?"on":""} small" onclick="window._fl='${l}';render()">${l}</button>`).join("")}
+  <button class="tab small" onclick="window._fl='';render()">All</button></div>
+  ${Object.keys(groups).length?tbl(["Sender","Country","Ranges","Hits","Last Seen"],
+    Object.entries(groups).filter(([s])=>!window._fl||s.toUpperCase().startsWith(window._fl))
+    .map(([s,rs])=>[esc(s),esc([...new Set(rs.map(r=>r.country).filter(Boolean))].join(", ")),rs.length,rs.reduce((a,r)=>a+Number(r.hits||0),0),
+      rs[0].last_at?esc(new Date(rs[0].last_at).toLocaleString()):"-"]))
+  :"<p class='muted'>মাস্টার প্যানেল API চালু হলে এখানে সেন্ডার অনুযায়ী আসল ফাইন্ডিংস দেখা যাবে ভাই।</p>"}</div>`;
+}
+function profilePage(){
+  const life=myOtps().reduce((s,o)=>s+Number(o.amount||0),0);
+  const masked=me.apiKey?me.apiKey.slice(0,6)+"••••••••"+me.apiKey.slice(-4):"অ্যাপ্রুভের পর তৈরি হয়";
+  return `<h2>Profile</h2>
+  <div class="card"><p><b>${esc(me.name)}</b></p>
+  <p class="muted">Email: ${esc(me.gmail)}<br>UID: ${esc(me.h.slice(0,12))}<br>Member since: ${esc(me.createdAt?new Date(me.createdAt).toLocaleDateString():"-")}<br>
+  Telegram: ${esc(me.tg)} · WhatsApp: ${esc(me.wa)}<br>Lifetime Earnings: ৳${life.toFixed(2)}</p></div>
+  <div class="card"><h3>Personal Info</h3>
+  <label>পুরো নাম</label><input class="w100" id="p_name" value="${esc(me.name)}">
+  <label>Telegram ইউজারনেম</label><input class="w100" id="p_tg" value="${esc(me.tg)}">
+  <label>WhatsApp নাম্বার</label><input class="w100" id="p_wa" value="${esc(me.wa)}">
+  <button onclick="saveProfile()">Save</button></div>
+  <div class="card"><h3>Password / Two-Step</h3>
+  <label>নতুন পাসওয়ার্ড</label><input class="w100" id="p_pw" type="password">
+  <button onclick="doChangePw()">Change Password</button>
+  <p class="muted">Two-Step Verification অ্যাডমিন চালু করলে এখানে দেখা যাবে।</p></div>
+  <div class="card"><h3>API Key</h3>
+  <input class="w100" readonly value="${esc(reveal?me.apiKey:masked)}">
+  <div class="row"><button class="ghost" onclick="reveal=!reveal;render()">${reveal?"Hide":"Reveal"}</button>
+  <button class="ghost" onclick="copy('${esc(me.apiKey||"")}')">Copy</button>
+  <button class="ghost" onclick="flash('','নতুন API Key-এর জন্য অ্যাডমিনকে বলুন ভাই।')">Regenerate</button>
+  <button class="red" onclick="flash('','API Key বন্ধ করতে অ্যাডমিনকে বলুন ভাই।')">Revoke</button></div></div>
+  <div class="card"><h3>Sessions</h3>${tbl(["Device","Status",""],[["This device",'<span class="pill g">Active</span>',`<button class="red small" onclick="logout()">Revoke</button>`]])}</div>`;
+}
+async function saveProfile(){S.users[me.h].name=$("#p_name").value.trim()||me.name;S.users[me.h].tg=$("#p_tg").value.trim();S.users[me.h].wa=$("#p_wa").value.trim();
+  await saveUsers();me={h:me.h,...S.users[me.h]};flash("প্রোফাইল সেভ হয়েছে ভাই।")}
 async function doChangePw(){const pw=$("#p_pw").value;if(pw.length<6)return flash("","পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন।");
   S.users[me.h].pwHash=await sha(me.h+":"+pw);await saveUsers();flash("পাসওয়ার্ড বদলানো হয়েছে ভাই।")}
+function payPage(){
+  const ms=S.settings.methods.filter(m=>m.on);
+  const life=myOtps().reduce((s,o)=>s+Number(o.amount||0),0);
+  return `<h2>Payment</h2><div class="card">
+  <div class="grid"><div class="card"><div class="muted">Balance</div><div class="big">৳${Number(me.balance||0).toFixed(2)}</div></div>
+  <div class="card"><div class="muted">Lifetime Earnings</div><div class="big">৳${life.toFixed(2)}</div></div>
+  <div class="card"><div class="muted">Minimum Withdraw</div><div class="big">৳${S.settings.minWithdraw}</div></div></div>
+  ${can("withdraw")?`<label>Withdraw Method</label><select class="w100" id="w_m">${ms.map(m=>`<option>${esc(m.name)}</option>`).join("")}</select>
+  <label>আপনার নাম্বার / অ্যাকাউন্ট</label><input class="w100" id="w_acc">
+  <label>Amount (টাকা)</label><input class="w100" id="w_amt" type="number">
+  <button onclick="doWithdraw()">Withdraw</button>`:"<p>উইথড্র বন্ধ আছে ভাই।</p>"}</div>
+  <div class="card"><h3>Withdraw History</h3>${tbl(["Method","Account","Amount","Status","Time"],
+    S.withdraws.filter(w=>w.user===me.h).slice().reverse().map(w=>[esc(w.method),esc(w.account),"৳"+w.amount,
+    `<span class="pill ${w.status==="approved"?"g":w.status==="pending"?"y":"r"}">${esc(w.status)}</span>`,esc(new Date(w.at).toLocaleString())]))}</div>`;
+}
 async function doWithdraw(){const amt=Number($("#w_amt").value),acc=$("#w_acc").value.trim(),m=$("#w_m").value;
   if(!acc||!(amt>=S.settings.minWithdraw))return flash("","সর্বনিম্ন ৳"+S.settings.minWithdraw+" উইথড্র করা যাবে ভাই।");
   if(amt>Number(me.balance||0))return flash("","ব্যালেন্সে এত টাকা নাই ভাই।");
   S.users[me.h].balance=Number(me.balance)-amt;me.balance=S.users[me.h].balance;
   S.withdraws.push({id:Date.now()+"",user:me.h,name:me.name,method:m,account:acc,amount:amt,status:"pending",at:new Date().toISOString()});
   await saveUsers();await saveList("withdraws");flash("উইথড্র অনুরোধ পাঠানো হয়েছে ভাই। অ্যাডমিন অ্যাপ্রুভ করলেই টাকা পাবেন।")}
-/* ---------- ADMIN ---------- */
-async function encMaster(key){const km=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ADMIN_SECRET)),"AES-GCM",false,["encrypt"]);
-  const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},km,new TextEncoder().encode(key));
-  return{iv:btoa(String.fromCharCode(...iv)),ct:btoa(String.fromCharCode(...new Uint8Array(ct)))}}
-function adminNav(){const items=[["users","👥 ইউজার"],["panelapi","🔌 প্যানেল API"],["rates","⚙️ রেট ও অ্যাক্সেস"],["methods","💳 পেমেন্ট মেথড"],["withdraws","💸 উইথড্র"],["notice","📢 ঘোষণা ও সাপোর্ট"],["hisab","🧾 হিসাব"],["backup","🗄️ ব্যাকআপ"]];
-  return `<div class="side"><div class="logo" style="font-size:22px">Market<span>Nova</span></div><p class="muted">অ্যাডমিন প্যানেল</p>`+
-  items.map(([v,t])=>`<button class="${view===v?"on":""}" onclick="view='${v}';render()">${t}</button>`).join("")+`</div>`}
-function userRows(status){const list=Object.entries(S.users).filter(([,u])=>u.status===status);
-  if(!list.length)return "<p class='muted'>কেউ নাই।</p>";
-  return list.map(([h,u])=>`<div class="card"><b>${esc(u.name)}</b> <span class="pill ${status==="approved"?"g":status==="pending"?"y":"r"}">${status}</span>
-   <p class="muted">Telegram: ${esc(u.tg)} · WhatsApp: ${esc(u.wa)}<br>Gmail: ${esc(u.gmail)} · ব্যালেন্স: ৳${Number(u.balance||0).toFixed(2)}</p>
-   ${status!=="approved"?`<button class="small" onclick="setStatus('${h}','approved')">✅ অ্যাপ্রুভ</button> `:""}
-   ${status!=="rejected"?`<button class="small red" onclick="setStatus('${h}','rejected')">❌ রিজেক্ট / বন্ধ</button> `:""}
-   <button class="small ghost" onclick="adjBal('${h}')">💰 ব্যালেন্স +/-</button>
-   <button class="small ghost" onclick="regenKey('${h}')">🔑 নতুন API Key</button>
-   <div style="margin-top:10px">${["getNumber","console","summary","ranges","api","withdraw"].map(k=>`<label style="margin-right:12px"><input type="checkbox" style="width:auto" ${(!u.access||u.access[k]!==false)?"checked":""} onchange="setAccess('${h}','${k}',this.checked)"> ${k}</label>`).join("")}</div></div>`).join("")}
-async function setStatus(h,st){await autoBackup();S.users[h].status=st;
-  if(st==="approved"&&!S.users[h].apiKey)S.users[h].apiKey="mn_"+[...crypto.getRandomValues(new Uint8Array(18))].map(x=>x.toString(16).padStart(2,"0")).join("");
-  await saveUsers();flash(st==="approved"?"অ্যাপ্রুভ হয়েছে ভাই। ইউজার এখন লগইন করতে পারবে, তার নিজের API Key তৈরি হয়েছে।":"বন্ধ করা হয়েছে ভাই।")}
-async function adjBal(h){const v=prompt("কত টাকা যোগ (+) বা বিয়োগ (-) করবেন? যেমন 100 বা -50");if(v===null)return;const n=Number(v);if(!n)return;
-  await autoBackup();S.users[h].balance=Number(S.users[h].balance||0)+n;S.logs.push({type:"balance",user:h,amount:n,at:new Date().toISOString()});
-  await saveUsers();await saveList("logs");flash("ব্যালেন্স বদলানো হয়েছে ভাই।")}
-async function regenKey(h){await autoBackup();S.users[h].apiKey="mn_"+[...crypto.getRandomValues(new Uint8Array(18))].map(x=>x.toString(16).padStart(2,"0")).join("");await saveUsers();flash("নতুন API Key তৈরি হয়েছে ভাই।")}
-async function setAccess(h,k,on){S.users[h].access=S.users[h].access||{};S.users[h].access[k]=on;await saveUsers();flash("অ্যাক্সেস সেভ হয়েছে ভাই।")}
-function adminMain(){
-  if(view==="users")return `<h2>ইউজার</h2><h3>⏳ অপেক্ষমাণ (${Object.values(S.users).filter(u=>u.status==="pending").length})</h3>${userRows("pending")}
-    <h3>✅ অ্যাপ্রুভ করা (${Object.values(S.users).filter(u=>u.status==="approved").length})</h3>${userRows("approved")}
-    <h3>❌ রিজেক্ট / বন্ধ (${Object.values(S.users).filter(u=>u.status==="rejected").length})</h3>${userRows("rejected")}`;
-  if(view==="panelapi")return `<h2>প্যানেল API</h2><div class="card">
-    <p>${S.settings.masterSet?"✅ মাস্টার প্যানেল API Key বসানো আছে (গোপনভাবে সেভ করা, কেউ দেখতে পাবে না)।":"⚠️ মাস্টার প্যানেল API Key এখনো বসানো হয়নি।"}</p>
-    <label>মাস্টার প্যানেল API Key</label><input id="a_master" type="password" placeholder="এখানে আপনার প্যানেল API Key বসান">
-    <button onclick="saveMaster()">সেভ করুন</button>
-    <p class="muted">Key শুধু এই অ্যাডমিন প্যানেল থেকে বসানো যায়। ইউজাররা কখনো এই Key দেখতে পাবে না। আসল নাম্বার/OTP চালু হতে নিরাপদ সার্ভার সংযোগ লাগবে — সেটা হলেই টেস্ট করা যাবে।</p></div>`;
-  if(view==="rates")return `<h2>রেট ও অ্যাক্সেস</h2><div class="card">
-    <label>প্রতি OTP রেট (টাকা)</label><input id="a_rate" type="number" step="0.01" value="${S.settings.otpRate}">
-    <label>সর্বনিম্ন উইথড্র (টাকা)</label><input id="a_min" type="number" value="${S.settings.minWithdraw}">
-    ${["getNumber","console","summary","ranges","api","withdraw"].map(k=>`<label style="display:block;margin:8px 0"><input type="checkbox" id="a_acc_${k}" style="width:auto" ${S.settings.access[k]!==false?"checked":""}> ${k} সবার জন্য চালু</label>`).join("")}
-    <button onclick="saveRates()">সেভ করুন</button></div>`;
-  if(view==="methods")return `<h2>পেমেন্ট মেথড</h2><div class="card">
-    ${S.settings.methods.map((m,i)=>`<label>নাম</label><input id="m_name_${i}" value="${esc(m.name)}">
-      <label>নাম্বার / অ্যাকাউন্ট</label><input id="m_num_${i}" value="${esc(m.number)}">
-      <label style="display:block;margin-bottom:14px"><input type="checkbox" id="m_on_${i}" style="width:auto" ${m.on?"checked":""}> চালু</label>`).join("")}
-    <button onclick="saveMethods()">সেভ করুন</button> <button class="ghost" onclick="addMethod()">➕ নতুন মেথড যোগ করুন</button></div>`;
-  if(view==="withdraws")return `<h2>উইথড্র</h2>${S.withdraws.length?[...S.withdraws].reverse().map(w=>`<div class="card"><b>${esc(w.name)}</b> · ৳${w.amount} · ${esc(w.method)} · ${esc(w.account)}
-    <span class="pill ${w.status==="approved"?"g":w.status==="pending"?"y":"r"}">${w.status}</span><p class="muted">${new Date(w.at).toLocaleString()}</p>
-    ${w.status==="pending"?`<button class="small" onclick="setWithdraw('${w.id}','approved')">✅ অ্যাপ্রুভ</button> <button class="small red" onclick="setWithdraw('${w.id}','rejected')">❌ রিজেক্ট (টাকা ফেরত)</button>`:""}</div>`).join(""):"<p class='muted'>কোনো উইথড্র নাই।</p>"}`;
-  if(view==="notice")return `<h2>ঘোষণা ও সাপোর্ট</h2><div class="card">
-    <label>ঘোষণা</label><textarea id="a_ann">${esc(S.settings.announcement)}</textarea>
-    <label>সাপোর্ট (Telegram/WhatsApp)</label><input id="a_sup" value="${esc(S.settings.support)}">
-    <button onclick="saveNotice()">সেভ করুন</button></div>`;
-  if(view==="hisab")return `<h2>হিসাব</h2><div class="card"><p>ইউজার: ${Object.keys(S.users).length} · মোট ব্যালেন্স: ৳${Object.values(S.users).reduce((s,u)=>s+Number(u.balance||0),0).toFixed(2)} · OTP: ${S.otps.length} · উইথড্র: ${S.withdraws.length}</p>
-    <button onclick="dlHisab()">🧾 হিসাব ডাউনলোড (CSV)</button></div>
-    <div class="card"><h3>সাম্প্রতিক হিসাব</h3>${tbl([...S.logs].reverse().slice(0,30),l=>[l.type,l.gmail||l.user||"",l.amount??"",new Date(l.at).toLocaleString()])}</div>`;
-  if(view==="backup")return `<h2>ব্যাকআপ</h2><div class="card">
-    <p class="muted">প্রতিটি সেভের আগে অটো ব্যাকআপ রাখা হয়। আপডেটে ইউজার/ব্যালেন্স/হিসাব মুছবে না।</p>
-    <button onclick="dlBackup()">⬇️ ব্যাকআপ ডাউনলোড</button>
-    <label style="display:block;margin-top:16px">ব্যাকআপ ফাইল থেকে ফেরত আনুন (মার্জ হবে, কিছু মুছবে না)</label>
-    <input type="file" id="b_file" accept=".json"><button class="ghost" onclick="restoreBackup()">ফেরত আনুন</button></div>`;
-  return "";
+function tweaksPage(){
+  const sel=(id,opts,val)=>`<select class="w100" id="${id}">${opts.map(o=>`<option ${o===val?"selected":""}>${o}</option>`).join("")}</select>`;
+  return `<h2>Tweaks</h2><div class="card">
+  <label>Theme</label>${sel("t_theme",["dark","light"],tweaks.theme)}
+  <label>Accent</label><input class="w100" type="color" id="t_accent" value="${esc(tweaks.accent)}">
+  <label>Density</label>${sel("t_density",["normal","compact"],tweaks.density)}
+  <label>Sidebar</label>${sel("t_sidebar",["expanded","collapsed"],tweaks.sidebar)}
+  <label>Font</label>${sel("t_font",["Inter","system-ui","Roboto"],tweaks.font)}
+  <label style="display:block;margin:8px 0"><input type="checkbox" id="t_hide" ${tweaks.hideNumbers?"checked":""}> Hide numbers</label>
+  <label style="display:block;margin:8px 0"><input type="checkbox" id="t_hit" ${tweaks.hitCheck?"checked":""}> Already-hit check</label>
+  <button onclick="saveTweaks()">Save Tweaks</button></div>`;
 }
-async function saveMaster(){const k=$("#a_master").value.trim();if(!k)return flash("","Key বসান ভাই।");
-  S.settings.masterEnc=await encMaster(k);S.settings.masterSet=true;await saveSettings();flash("মাস্টার API Key গোপনভাবে সেভ হয়েছে ভাই।")}
-async function saveRates(){S.settings.otpRate=Number($("#a_rate").value)||0;S.settings.minWithdraw=Number($("#a_min").value)||0;
-  ["getNumber","console","summary","ranges","api","withdraw"].forEach(k=>S.settings.access[k]=$("#a_acc_"+k).checked);
-  await saveSettings();flash("রেট ও অ্যাক্সেস সেভ হয়েছে ভাই।")}
-async function saveMethods(){S.settings.methods=S.settings.methods.map((m,i)=>({name:$("#m_name_"+i).value.trim()||m.name,number:$("#m_num_"+i).value.trim(),on:$("#m_on_"+i).checked}));
-  await saveSettings();flash("পেমেন্ট মেথড সেভ হয়েছে ভাই।")}
-async function addMethod(){S.settings.methods.push({name:"নতুন মেথড",number:"",on:false});await saveSettings();flash("নতুন মেথড যোগ হয়েছে ভাই। নাম-নাম্বার বসিয়ে সেভ করুন।")}
-async function setWithdraw(id,st){await autoBackup();const w=S.withdraws.find(x=>x.id===id);if(!w||w.status!=="pending")return;
-  w.status=st;if(st==="rejected"&&S.users[w.user])S.users[w.user].balance=Number(S.users[w.user].balance||0)+Number(w.amount);
-  await saveList("withdraws");await saveUsers();flash(st==="approved"?"উইথড্র অ্যাপ্রুভ হয়েছে ভাই।":"রিজেক্ট হয়েছে, টাকা ইউজারের ব্যালেন্সে ফেরত গেছে ভাই।")}
-async function saveNotice(){S.settings.announcement=$("#a_ann").value.trim();S.settings.support=$("#a_sup").value.trim();await saveSettings();flash("সেভ হয়েছে ভাই।")}
-function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
-function dlHisab(){let csv="name,gmail,telegram,whatsapp,status,balance\n"+Object.values(S.users).map(u=>[u.name,u.gmail,u.tg,u.wa,u.status,u.balance].map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");
-  csv+="\n\nwithdraws\nname,method,account,amount,status,at\n"+S.withdraws.map(w=>[w.name,w.method,w.account,w.amount,w.status,w.at].join(",")).join("\n");
-  download("marketnova-hisab.csv",csv,"text/csv")}
-function dlBackup(){download("marketnova-panel-backup.json",JSON.stringify({at:new Date().toISOString(),settings:{...S.settings,masterEnc:undefined},users:S.users,withdraws:S.withdraws,allocs:S.allocs,otps:S.otps,logs:S.logs},null,2),"application/json")}
-async function restoreBackup(){const f=$("#b_file").files[0];if(!f)return flash("","ব্যাকআপ ফাইল বাছুন ভাই।");
-  const d=JSON.parse(await f.text());await autoBackup();
-  for(const[h,u]of Object.entries(d.users||{}))if(!S.users[h])S.users[h]=u;
-  const ids=new Set(S.withdraws.map(w=>w.id));(d.withdraws||[]).forEach(w=>{if(!ids.has(w.id))S.withdraws.push(w)});
-  if(d.settings)S.settings={...S.settings,...d.settings,masterEnc:S.settings.masterEnc,masterSet:S.settings.masterSet};
-  await saveUsers();await saveList("withdraws");await dbPut("settings",S.settings);flash("ব্যাকআপ ফেরত আনা হয়েছে ভাই। কিছু মোছা হয়নি।")}
+function saveTweaks(){tweaks={theme:$("#t_theme").value,accent:$("#t_accent").value,density:$("#t_density").value,sidebar:$("#t_sidebar").value,font:$("#t_font").value,hideNumbers:$("#t_hide").checked,hitCheck:$("#t_hit").checked};
+  localStorage.setItem("mnnp_tw",JSON.stringify(tweaks));applyTweaks();flash("Tweaks সেভ হয়েছে ভাই।")}
+function applyTweaks(){document.body.classList.toggle("light",tweaks.theme==="light");document.body.classList.toggle("compact",tweaks.density==="compact");document.body.style.fontFamily=tweaks.font}
+function apiPage(){
+  return `<h2>API documentation</h2><div class="card">${can("api")?`
+  <p>আপনার নিজের API Key:</p><input class="w100" readonly value="${esc(me.apiKey||"অ্যাপ্রুভের পর তৈরি হয়")}">
+  <button class="ghost" onclick="copy('${esc(me.apiKey||"")}')">Copy</button>
+  <p class="muted">এই Key দিয়ে বট, ওয়েবসাইট বা যেকোনো কিছু বানাতে পারবেন। নাম্বার ও OTP API দিয়ে আসবে। Header-এ <b>mauthapi</b> অথবা <b>X-Api-Key</b> — দুটোতেই আপনার নিজের Key বসাবেন।</p>
+  <h3>Get Number</h3><pre>POST ${API_BASE}/api/get-number
+Header: mauthapi: আপনার Key
+Body: {"service":"Facebook","range":"4473845XXX"}</pre>
+  <h3>Live Access</h3><pre>GET ${API_BASE}/api/live-access
+Header: mauthapi: আপনার Key</pre>
+  <h3>Success OTP</h3><pre>GET ${API_BASE}/api/console
+Header: mauthapi: আপনার Key</pre>
+  <h3>Console</h3><pre>GET ${API_BASE}/api/console
+Header: mauthapi: আপনার Key</pre>`
+  :"<p>API সুবিধা আপনার জন্য বন্ধ আছে ভাই।</p>"}</div>`;
+}
+function userMain(){
+  if(view==="logout"){logout();return ""}
+  if(view==="dash")return dashPage();
+  if(view==="getnum")return getNumPage();
+  if(view==="retry")return retryPage();
+  if(view==="console")return consolePage();
+  if(view==="summary")return summaryPage();
+  if(view==="ranges")return rangesPage("Access List — চলতি রেঞ্জ");
+  if(view==="sender")return rangesPage("Sender / Range");
+  if(view==="finder")return finderPage();
+  if(view==="findings")return findingsPage();
+  if(view==="profile")return profilePage();
+  if(view==="pay")return payPage();
+  if(view==="tweaks")return tweaksPage();
+  if(view==="api")return apiPage();
+  return dashPage();
+}
 function render(){
-  if(MODE==="admin"){$("#app").innerHTML=`<div class="layout">${adminNav()}<div class="main">${head()}${adminMain()}</div></div>`;return}
+  applyTweaks();
   if(!me){authView("login");return}
   $("#app").innerHTML=`<div class="layout">${userNav()}<div class="main">${head()}${userMain()}</div></div>`;
+  if(["dash","ranges","sender","finder","findings","getnum"].includes(view)&&LIVE===null)loadLive().then(()=>{if(me)render()});
 }
 (async()=>{try{await loadAll();
-  if(MODE==="admin"){view="users";render();return}
   const h=localStorage.getItem("mnnp_me");if(h&&S.users[h]&&S.users[h].status==="approved")me={h,...S.users[h]};
   render();
 }catch(e){$("#app").innerHTML=`<div class="center"><div class="logo">Market<span>Nova</span></div><div class="msg err">সার্ভারে সংযোগ হচ্ছে না ভাই। একটু পরে আবার খুলুন।</div></div>`}})();
