@@ -21,7 +21,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 <script>
 "use strict";
 const MODE="user", NS="mnnp-e269d67b5478", MK=["49fc8b545192ad90", "74439f7b05d878be", "2fc29da49a10acb0", "03b1e14b35cf4ad1"].join(""), ADMIN_SECRET="";
-const API_BASE=""; // নিরাপদ সার্ভার (Cloudflare Worker) চালু হলে এখানে তার লিংক বসবে
+const API_BASE="https://marketnova-number-panel-api.marketnova.workers.dev"; // নিরাপদ সার্ভার
 const DB="https://mantledb.sh/v2/"+NS+"/";
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let S={settings:null,users:{},withdraws:[],allocs:[],otps:[],logs:[]}, me=null, view="dash", msg="", err="";
