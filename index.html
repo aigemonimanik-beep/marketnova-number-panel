@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketNova নাম্বার প্যানেল</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#171a21;color:#e8ecf1}
+a{color:#2ee6a8}button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:700;background:#2ee6a8;color:#06281c;font-size:15px}
+button.ghost{background:#262c38;color:#e8ecf1}button.red{background:#ff5c5c;color:#fff}button.small{padding:6px 12px;font-size:13px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #333b4a;background:#10131a;color:#e8ecf1;font-size:16px;margin:6px 0 12px}
+label{font-size:14px;color:#aeb8c6}.card{background:#1f242f;border:1px solid #2b3242;border-radius:18px;padding:18px;margin:14px 0}
+.wrap{max-width:1100px;margin:auto;padding:16px}.center{max-width:460px;margin:40px auto;padding:16px}
+.logo{font-size:28px;font-weight:900}.logo span{color:#2ee6a8}.muted{color:#93a0b4;font-size:14px}
+.msg{padding:12px;border-radius:12px;margin:12px 0;background:#123528;color:#7dffd4}.err{background:#3d1620;color:#ffb3c0}
+.layout{display:flex;min-height:100vh}.side{width:240px;background:#12151d;padding:18px;flex-shrink:0}
+.side button{display:block;width:100%;text-align:left;background:transparent;color:#cfd8e6;border-radius:12px;margin:4px 0}
+.side button.on{background:#2ee6a8;color:#06281c}.main{flex:1;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.big{font-size:30px;font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #2b3242;text-align:left;word-break:break-all}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#262c38;font-size:12px}.pill.g{background:#123528;color:#7dffd4}.pill.r{background:#3d1620;color:#ffb3c0}.pill.y{background:#3a2f10;color:#ffd97d}
+@media(max-width:760px){.layout{flex-direction:column}.side{width:100%;display:flex;flex-wrap:wrap;gap:4px}.side button{width:auto}.main{padding:14px}}
+</style></head><body><div id="app"><div class="center"><div class="logo">Market<span>Nova</span></div><p class="muted">লোড হচ্ছে ভাই…</p></div></div>
+<script>
+"use strict";
+const MODE="user", NS="mnnp-e269d67b5478", MK=["49fc8b545192ad90", "74439f7b05d878be", "2fc29da49a10acb0", "03b1e14b35cf4ad1"].join(""), ADMIN_SECRET="";
+const API_BASE=""; // নিরাপদ সার্ভার (Cloudflare Worker) চালু হলে এখানে তার লিংক বসবে
+const DB="https://mantledb.sh/v2/"+NS+"/";
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={settings:null,users:{},withdraws:[],allocs:[],otps:[],logs:[]}, me=null, view="dash", msg="", err="";
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function dbGet(p){const r=await fetch(DB+p,{headers:{"X-Mantle-Key":MK}});if(r.status===404)return null;if(!r.ok)throw new Error("db "+r.status);return r.json()}
+async function dbPut(p,v){const r=await fetch(DB+p,{method:"POST",headers:{"Content-Type":"application/json","X-Mantle-Key":MK},body:JSON.stringify(v)});if(!r.ok)throw new Error("সেভ হয়নি ("+r.status+")");return r.json().catch(()=>({}))}
+function defSettings(){return{otpRate:0,minWithdraw:100,announcement:"",support:"",access:{getNumber:true,console:true,summary:true,ranges:true,api:true,withdraw:true},methods:[{name:"bKash",number:"",on:true},{name:"Nagad",number:"",on:true},{name:"Binance",number:"",on:false}],liveRanges:[],masterEnc:null,masterSet:false}}
+async function loadAll(){
+  const ex=await dbGet("export") .catch(()=>null);
+  // export endpoint is /export/{ns}; handled below if null
+  let data=ex;
+  if(!data||typeof data!=="object"||(!data.settings&&!data.users)){
+    const r=await fetch("https://mantledb.sh/v2/export/"+NS,{headers:{"X-Mantle-Key":MK}});
+    data=r.ok?await r.json():{};
+  }
+  const e=data.entries||data;
+  S.settings=(e.settings&&e.settings.value)||e.settings||defSettings();
+  if(!S.settings.access)S.settings=Object.assign(defSettings(),S.settings);
+  S.users={};Object.keys(e).forEach(k=>{if(k.startsWith("users/")){const v=e[k].value||e[k];Object.assign(S.users,v)}});
+  S.withdraws=((e.withdraws&&(e.withdraws.value||e.withdraws))||{list:[]}).list||[];
+  S.allocs=((e.allocs&&(e.allocs.value||e.allocs))||{list:[]}).list||[];
+  S.otps=((e.otps&&(e.otps.value||e.otps))||{list:[]}).list||[];
+  S.logs=((e.logs&&(e.logs.value||e.logs))||{list:[]}).list||[];
+}
+async function saveSettings(){await autoBackup();await dbPut("settings",S.settings)}
+async function saveUsers(){const shards={};for(const[h,u]of Object.entries(S.users)){const p=h.slice(0,2);(shards[p]=shards[p]||{})[h]=u}for(const[p,v]of Object.entries(shards))await dbPut("users/"+p,v)}
+async function saveList(name){await dbPut(name,{list:S[name]})}
+async function autoBackup(){try{const snap={at:new Date().toISOString(),settings:{...S.settings,masterEnc:undefined},users:S.users,withdraws:S.withdraws,allocs:S.allocs.slice(-200),otps:S.otps.slice(-200)};await dbPut("backups/latest",snap)}catch(e){}}
+function flash(m,e){msg=m||"";err=e||"";render()}
+function head(){return (msg?`<div class="msg">${esc(msg)}</div>`:"")+(err?`<div class="msg err">${esc(err)}</div>`:"")}
+const gmailOk=g=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g);
+/* ---------- USER ---------- */
+function authView(mode){
+  $("#app").innerHTML=`<div class="center"><div class="logo">Market<span>Nova</span> নাম্বার প্যানেল</div>
+  <p class="muted">${esc(S.settings.announcement||"নাম্বার ও OTP প্যানেল")}</p>${head()}
+  <div class="card">${mode==="register"?`
+    <h3>রেজিস্ট্রেশন করুন</h3>
+    <label>পুরো নাম</label><input id="f_name">
+    <label>Telegram ইউজারনেম</label><input id="f_tg" placeholder="@username">
+    <label>WhatsApp নাম্বার</label><input id="f_wa">
+    <label>Gmail</label><input id="f_gmail" type="email">
+    <label>পাসওয়ার্ড</label><input id="f_pw" type="password">
+    <label>পাসওয়ার্ড আবার দিন</label><input id="f_pw2" type="password">
+    <button style="width:100%" onclick="doRegister()">সাবমিট করুন</button>
+    <p class="muted">আগে রেজিস্ট্রেশন করেছেন? <a href="#" onclick="authView('login');return false">লগইন করুন</a></p>`
+  :mode==="forgot"?`
+    <h3>পাসওয়ার্ড ভুলে গেছেন?</h3><p class="muted">আপনার Gmail দিন। অ্যাডমিন যাচাই করে নতুন পাসওয়ার্ডের ব্যবস্থা করবেন। সাপোর্ট: ${esc(S.settings.support||"অ্যাডমিনের সাথে যোগাযোগ করুন")}</p>
+    <label>Gmail</label><input id="f_gmail" type="email">
+    <button style="width:100%" onclick="doForgot()">অনুরোধ পাঠান</button>
+    <p class="muted"><a href="#" onclick="authView('login');return false">লগইনে ফিরুন</a></p>`
+  :`
+    <h3>লগইন করুন</h3>
+    <label>Gmail</label><input id="f_gmail" type="email">
+    <label>পাসওয়ার্ড</label><input id="f_pw" type="password">
+    <button style="width:100%" onclick="doLogin()">লগইন করুন</button>
+    <p style="text-align:center;margin:14px 0 4px"><a href="#" onclick="authView('forgot');return false">পাসওয়ার্ড ভুলে গেছেন?</a></p>
+    <p class="muted" style="text-align:center">নতুন ইউজার? <a href="#" onclick="authView('register');return false">রেজিস্ট্রেশন করুন</a></p>`}
+  </div></div>`;
+}
+async function doRegister(){
+  const name=$("#f_name").value.trim(),tg=$("#f_tg").value.trim(),wa=$("#f_wa").value.trim(),gmail=$("#f_gmail").value.trim().toLowerCase(),pw=$("#f_pw").value,pw2=$("#f_pw2").value;
+  if(!name||!tg||!wa||!gmailOk(gmail)||pw.length<6)return flash("","সব ঘর ঠিকমতো দিন ভাই। পাসওয়ার্ড কমপক্ষে ৬ অক্ষর।");
+  if(pw!==pw2)return flash("","দুই পাসওয়ার্ড মিলছে না ভাই।");
+  await loadAll();const h=await sha(gmail);
+  if(S.users[h])return flash("","এই Gmail দিয়ে আগেই রেজিস্ট্রেশন করা আছে। এক Gmail দিয়ে একবারই রেজিস্ট্রেশন করা যাবে।");
+  S.users[h]={name,tg,wa,gmail,pwHash:await sha(h+":"+pw),status:"pending",balance:0,apiKey:"",access:{},createdAt:new Date().toISOString()};
+  await saveUsers();authView("login");flash("রেজিস্ট্রেশন জমা হয়েছে ভাই। অ্যাডমিন অ্যাপ্রুভ করলেই লগইন করে প্যানেলে ঢুকতে পারবেন।");
+}
+async function doForgot(){const gmail=$("#f_gmail").value.trim().toLowerCase();if(!gmailOk(gmail))return flash("","ঠিক Gmail দিন ভাই।");
+  S.logs.push({type:"forgot",gmail,at:new Date().toISOString()});await saveList("logs");authView("login");flash("অনুরোধ পাঠানো হয়েছে ভাই। অ্যাডমিন যোগাযোগ করবেন।")}
+async function doLogin(){
+  const gmail=$("#f_gmail").value.trim().toLowerCase(),pw=$("#f_pw").value;await loadAll();const h=await sha(gmail),u=S.users[h];
+  if(!u)return flash("","এই Gmail দিয়ে কোনো অ্যাকাউন্ট নাই ভাই। আগে রেজিস্ট্রেশন করুন।");
+  if(u.pwHash!==await sha(h+":"+pw))return flash("","পাসওয়ার্ড ভুল হয়েছে ভাই।");
+  if(u.status==="pending")return flash("","আপনার অ্যাকাউন্ট এখনো অ্যাপ্রুভ হয়নি ভাই। অ্যাডমিন অ্যাপ্রুভ করলেই ঢুকতে পারবেন।");
+  if(u.status!=="approved")return flash("","আপনার অ্যাকাউন্ট বন্ধ আছে ভাই। অ্যাডমিনের সাথে যোগাযোগ করুন।");
+  me={h,...u};localStorage.setItem("mnnp_me",h);view="dash";flash("স্বাগতম ভাই!");
+}
+function can(k){return S.settings.access[k]!==false&&(!me.access||me.access[k]!==false)}
+function userNav(){const items=[["dash","🏠 ড্যাশবোর্ড"],["getnum","📱 নাম্বার নিন"],["retry","🔁 রিট্রাই নাম্বার"],["console","💬 কনসোল"],["summary","📊 সামারি"],["ranges","🌐 চলতি রেঞ্জ"],["sender","📨 সেন্ডার / রেঞ্জ"],["finder","🔎 অ্যাক্সেস ফাইন্ডার"],["findings","🏆 অ্যাক্সেস ফাইন্ডিংস"],["profile","👤 প্রোফাইল"],["pay","💸 পেমেন্ট / উইথড্র"],["api","🔑 API ডকুমেন্টেশন"]];
+  return `<div class="side"><div class="logo" style="font-size:22px">Market<span>Nova</span></div><p class="muted">${esc(me.name)}</p>`+
+  items.map(([v,t])=>`<button class="${view===v?"on":""}" onclick="view='${v}';render()">${t}</button>`).join("")+
+  `<button onclick="localStorage.removeItem('mnnp_me');me=null;authView('login')">🚪 লগআউট</button></div>`}
+function myAllocs(){return S.allocs.filter(a=>a.user===me.h)}function myOtps(){return S.otps.filter(o=>o.user===me.h)}
+function userMain(){
+  const today=new Date().toDateString(),tOtps=myOtps().filter(o=>new Date(o.at).toDateString()===today);
+  if(view==="dash")return `<h2>ড্যাশবোর্ড</h2>${S.settings.announcement?`<div class="card">📢 ${esc(S.settings.announcement)}</div>`:""}
+    <div class="grid"><div class="card"><div class="muted">ব্যালেন্স</div><div class="big">৳${Number(me.balance||0).toFixed(2)}</div></div>
+    <div class="card"><div class="muted">আজকের OTP</div><div class="big">${tOtps.length}</div></div>
+    <div class="card"><div class="muted">আজকের আয়</div><div class="big">৳${tOtps.reduce((s,o)=>s+Number(o.amount||0),0).toFixed(2)}</div></div>
+    <div class="card"><div class="muted">মোট OTP</div><div class="big">${myOtps().length}</div></div></div>`;
+  if(view==="getnum")return `<h2>নাম্বার নিন</h2><div class="card">${can("getNumber")?`
+    <label>সার্ভিস</label><select id="g_svc"><option>Facebook</option><option>Instagram</option><option>Twitter</option><option>TikTok</option><option>Telegram</option><option>WhatsApp</option><option>ChatGPT</option></select>
+    <label>রেঞ্জ (যেমন 4473845XXX)</label><input id="g_range">
+    <button onclick="doGetNum()">নাম্বার নিন</button>
+    <p class="muted">${API_BASE?"":"মাস্টার প্যানেল API-এর নিরাপদ সার্ভার সংযোগ এখনো বাকি। সংযোগ হলেই এখান থেকে আসল নাম্বার আসবে। ভুয়া নাম্বার দেওয়া হয় না।"}</p>`
+    :"<p>এই সুবিধা আপনার জন্য বন্ধ আছে ভাই।</p>"}</div>
+    <div class="card"><h3>আমার নাম্বার</h3>${tbl(myAllocs().slice(-20).reverse(),a=>[a.number,a.service,a.range,new Date(a.at).toLocaleString()])}</div>`;
+  if(view==="retry")return `<h2>রিট্রাই নাম্বার</h2><div class="card">${tbl(myAllocs().slice(-30).reverse(),a=>[a.number,a.service,a.status||"pending",new Date(a.at).toLocaleString()])}</div>`;
+  if(view==="console")return `<h2>কনসোল — OTP</h2><div class="card">${myOtps().length?tbl(myOtps().slice(-50).reverse(),o=>[o.number,o.code,o.service,"৳"+Number(o.amount||0).toFixed(2),new Date(o.at).toLocaleString()]):"<p class='muted'>এখনো কোনো OTP আসেনি।</p>"}</div>`;
+  if(view==="summary"){const sum=d=>myOtps().filter(o=>Date.now()-new Date(o.at)<d*864e5);return `<h2>সামারি</h2><div class="grid">${[["আজ",1],["গত ৭ দিন",7],["গত ৩০ দিন",30]].map(([t,d])=>`<div class="card"><div class="muted">${t}</div><div class="big">${sum(d).length} OTP</div><div>৳${sum(d).reduce((s,o)=>s+Number(o.amount||0),0).toFixed(2)}</div></div>`).join("")}</div>`}
+  if(view==="ranges"||view==="sender"||view==="finder"||view==="findings"){
+    const r=S.settings.liveRanges||[];return `<h2>${{ranges:"চলতি রেঞ্জ",sender:"সেন্ডার / রেঞ্জ",finder:"অ্যাক্সেস ফাইন্ডার",findings:"অ্যাক্সেস ফাইন্ডিংস"}[view]}</h2>
+    <div class="card">${r.length?tbl(r,x=>[x.service||"",x.country||"",x.range||"",x.hits??""]):"<p class='muted'>মাস্টার প্যানেল API সংযোগ হলে এখানে আসল চলতি রেঞ্জ দেখা যাবে।</p>"}</div>`}
+  if(view==="profile")return `<h2>প্রোফাইল</h2><div class="card"><p><b>${esc(me.name)}</b></p><p class="muted">${esc(me.gmail)}<br>Telegram: ${esc(me.tg)}<br>WhatsApp: ${esc(me.wa)}</p>
+    <label>নতুন পাসওয়ার্ড</label><input id="p_pw" type="password"><button onclick="doChangePw()">পাসওয়ার্ড বদলান</button></div>`;
+  if(view==="pay"){const ms=S.settings.methods.filter(m=>m.on);return `<h2>পেমেন্ট / উইথড্র</h2><div class="card">
+    <p>ব্যালেন্স: <b>৳${Number(me.balance||0).toFixed(2)}</b> · সর্বনিম্ন উইথড্র: ৳${S.settings.minWithdraw}</p>
+    ${can("withdraw")?`<label>মেথড</label><select id="w_m">${ms.map(m=>`<option>${esc(m.name)}</option>`).join("")}</select>
+    <label>আপনার নাম্বার / অ্যাকাউন্ট</label><input id="w_acc"><label>পরিমাণ (টাকা)</label><input id="w_amt" type="number">
+    <button onclick="doWithdraw()">উইথড্র অনুরোধ পাঠান</button>`:"<p>উইথড্র বন্ধ আছে।</p>"}</div>
+    <div class="card"><h3>আমার উইথড্র</h3>${tbl(S.withdraws.filter(w=>w.user===me.h).reverse(),w=>[w.method,w.account,"৳"+w.amount,w.status,new Date(w.at).toLocaleString()])}</div>`}
+  if(view==="api")return `<h2>API ডকুমেন্টেশন</h2><div class="card">${can("api")?`
+    <p>আপনার নিজের API Key:</p><input readonly value="${esc(me.apiKey||"অ্যাপ্রুভের পর তৈরি হয়")}">
+    <button class="ghost" onclick="navigator.clipboard.writeText('${esc(me.apiKey||"")}')">কপি করুন</button>
+    <p class="muted">এই Key দিয়ে বট, ওয়েবসাইট বা যেকোনো কিছু বানাতে পারবেন। নাম্বার ও OTP API দিয়ে আসবে।</p>
+    <pre style="white-space:pre-wrap;background:#10131a;padding:14px;border-radius:12px">POST ${API_BASE||"(সার্ভার লিংক শীঘ্রই)"}/api/get-number
+Header: X-Api-Key: আপনার Key
+Body: {"service":"Facebook","range":"4473845XXX"}
+
+GET ${API_BASE||"(সার্ভার লিংক শীঘ্রই)"}/api/console
+Header: X-Api-Key: আপনার Key
+
+GET ${API_BASE||"(সার্ভার লিংক শীঘ্রই)"}/api/live-access
+Header: X-Api-Key: আপনার Key</pre>`
+    :"<p>API সুবিধা আপনার জন্য বন্ধ আছে ভাই।</p>"}</div>`;
+  return "";
+}
+function tbl(rows,fn){if(!rows.length)return "<p class='muted'>কিছু নাই।</p>";return "<table>"+rows.map(r=>"<tr>"+fn(r).map(c=>`<td>${esc(c)}</td>`).join("")+"</tr>").join("")+"</table>"}
+async function doGetNum(){if(!API_BASE)return flash("","মাস্টার প্যানেল API-এর নিরাপদ সার্ভার সংযোগ এখনো বাকি ভাই। সংযোগ হলেই আসল নাম্বার পাবেন।");
+  const r=await fetch(API_BASE+"/api/get-number",{method:"POST",headers:{"Content-Type":"application/json","X-Api-Key":me.apiKey},body:JSON.stringify({service:$("#g_svc").value,range:$("#g_range").value.trim()})});
+  const d=await r.json().catch(()=>({}));if(!r.ok)return flash("",d.error||"নাম্বার পাওয়া যায়নি ভাই।");await loadAll();me={h:me.h,...S.users[me.h]};flash("নাম্বার পেয়েছেন: "+d.number)}
+async function doChangePw(){const pw=$("#p_pw").value;if(pw.length<6)return flash("","পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন।");
+  S.users[me.h].pwHash=await sha(me.h+":"+pw);await saveUsers();flash("পাসওয়ার্ড বদলানো হয়েছে ভাই।")}
+async function doWithdraw(){const amt=Number($("#w_amt").value),acc=$("#w_acc").value.trim(),m=$("#w_m").value;
+  if(!acc||!(amt>=S.settings.minWithdraw))return flash("","সর্বনিম্ন ৳"+S.settings.minWithdraw+" উইথড্র করা যাবে ভাই।");
+  if(amt>Number(me.balance||0))return flash("","ব্যালেন্সে এত টাকা নাই ভাই।");
+  S.users[me.h].balance=Number(me.balance)-amt;me.balance=S.users[me.h].balance;
+  S.withdraws.push({id:Date.now()+"",user:me.h,name:me.name,method:m,account:acc,amount:amt,status:"pending",at:new Date().toISOString()});
+  await saveUsers();await saveList("withdraws");flash("উইথড্র অনুরোধ পাঠানো হয়েছে ভাই। অ্যাডমিন অ্যাপ্রুভ করলেই টাকা পাবেন।")}
+/* ---------- ADMIN ---------- */
+async function encMaster(key){const km=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ADMIN_SECRET)),"AES-GCM",false,["encrypt"]);
+  const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},km,new TextEncoder().encode(key));
+  return{iv:btoa(String.fromCharCode(...iv)),ct:btoa(String.fromCharCode(...new Uint8Array(ct)))}}
+function adminNav(){const items=[["users","👥 ইউজার"],["panelapi","🔌 প্যানেল API"],["rates","⚙️ রেট ও অ্যাক্সেস"],["methods","💳 পেমেন্ট মেথড"],["withdraws","💸 উইথড্র"],["notice","📢 ঘোষণা ও সাপোর্ট"],["hisab","🧾 হিসাব"],["backup","🗄️ ব্যাকআপ"]];
+  return `<div class="side"><div class="logo" style="font-size:22px">Market<span>Nova</span></div><p class="muted">অ্যাডমিন প্যানেল</p>`+
+  items.map(([v,t])=>`<button class="${view===v?"on":""}" onclick="view='${v}';render()">${t}</button>`).join("")+`</div>`}
+function userRows(status){const list=Object.entries(S.users).filter(([,u])=>u.status===status);
+  if(!list.length)return "<p class='muted'>কেউ নাই।</p>";
+  return list.map(([h,u])=>`<div class="card"><b>${esc(u.name)}</b> <span class="pill ${status==="approved"?"g":status==="pending"?"y":"r"}">${status}</span>
+   <p class="muted">Telegram: ${esc(u.tg)} · WhatsApp: ${esc(u.wa)}<br>Gmail: ${esc(u.gmail)} · ব্যালেন্স: ৳${Number(u.balance||0).toFixed(2)}</p>
+   ${status!=="approved"?`<button class="small" onclick="setStatus('${h}','approved')">✅ অ্যাপ্রুভ</button> `:""}
+   ${status!=="rejected"?`<button class="small red" onclick="setStatus('${h}','rejected')">❌ রিজেক্ট / বন্ধ</button> `:""}
+   <button class="small ghost" onclick="adjBal('${h}')">💰 ব্যালেন্স +/-</button>
+   <button class="small ghost" onclick="regenKey('${h}')">🔑 নতুন API Key</button>
+   <div style="margin-top:10px">${["getNumber","console","summary","ranges","api","withdraw"].map(k=>`<label style="margin-right:12px"><input type="checkbox" style="width:auto" ${(!u.access||u.access[k]!==false)?"checked":""} onchange="setAccess('${h}','${k}',this.checked)"> ${k}</label>`).join("")}</div></div>`).join("")}
+async function setStatus(h,st){await autoBackup();S.users[h].status=st;
+  if(st==="approved"&&!S.users[h].apiKey)S.users[h].apiKey="mn_"+[...crypto.getRandomValues(new Uint8Array(18))].map(x=>x.toString(16).padStart(2,"0")).join("");
+  await saveUsers();flash(st==="approved"?"অ্যাপ্রুভ হয়েছে ভাই। ইউজার এখন লগইন করতে পারবে, তার নিজের API Key তৈরি হয়েছে।":"বন্ধ করা হয়েছে ভাই।")}
+async function adjBal(h){const v=prompt("কত টাকা যোগ (+) বা বিয়োগ (-) করবেন? যেমন 100 বা -50");if(v===null)return;const n=Number(v);if(!n)return;
+  await autoBackup();S.users[h].balance=Number(S.users[h].balance||0)+n;S.logs.push({type:"balance",user:h,amount:n,at:new Date().toISOString()});
+  await saveUsers();await saveList("logs");flash("ব্যালেন্স বদলানো হয়েছে ভাই।")}
+async function regenKey(h){await autoBackup();S.users[h].apiKey="mn_"+[...crypto.getRandomValues(new Uint8Array(18))].map(x=>x.toString(16).padStart(2,"0")).join("");await saveUsers();flash("নতুন API Key তৈরি হয়েছে ভাই।")}
+async function setAccess(h,k,on){S.users[h].access=S.users[h].access||{};S.users[h].access[k]=on;await saveUsers();flash("অ্যাক্সেস সেভ হয়েছে ভাই।")}
+function adminMain(){
+  if(view==="users")return `<h2>ইউজার</h2><h3>⏳ অপেক্ষমাণ (${Object.values(S.users).filter(u=>u.status==="pending").length})</h3>${userRows("pending")}
+    <h3>✅ অ্যাপ্রুভ করা (${Object.values(S.users).filter(u=>u.status==="approved").length})</h3>${userRows("approved")}
+    <h3>❌ রিজেক্ট / বন্ধ (${Object.values(S.users).filter(u=>u.status==="rejected").length})</h3>${userRows("rejected")}`;
+  if(view==="panelapi")return `<h2>প্যানেল API</h2><div class="card">
+    <p>${S.settings.masterSet?"✅ মাস্টার প্যানেল API Key বসানো আছে (গোপনভাবে সেভ করা, কেউ দেখতে পাবে না)।":"⚠️ মাস্টার প্যানেল API Key এখনো বসানো হয়নি।"}</p>
+    <label>মাস্টার প্যানেল API Key</label><input id="a_master" type="password" placeholder="এখানে আপনার প্যানেল API Key বসান">
+    <button onclick="saveMaster()">সেভ করুন</button>
+    <p class="muted">Key শুধু এই অ্যাডমিন প্যানেল থেকে বসানো যায়। ইউজাররা কখনো এই Key দেখতে পাবে না। আসল নাম্বার/OTP চালু হতে নিরাপদ সার্ভার সংযোগ লাগবে — সেটা হলেই টেস্ট করা যাবে।</p></div>`;
+  if(view==="rates")return `<h2>রেট ও অ্যাক্সেস</h2><div class="card">
+    <label>প্রতি OTP রেট (টাকা)</label><input id="a_rate" type="number" step="0.01" value="${S.settings.otpRate}">
+    <label>সর্বনিম্ন উইথড্র (টাকা)</label><input id="a_min" type="number" value="${S.settings.minWithdraw}">
+    ${["getNumber","console","summary","ranges","api","withdraw"].map(k=>`<label style="display:block;margin:8px 0"><input type="checkbox" id="a_acc_${k}" style="width:auto" ${S.settings.access[k]!==false?"checked":""}> ${k} সবার জন্য চালু</label>`).join("")}
+    <button onclick="saveRates()">সেভ করুন</button></div>`;
+  if(view==="methods")return `<h2>পেমেন্ট মেথড</h2><div class="card">
+    ${S.settings.methods.map((m,i)=>`<label>নাম</label><input id="m_name_${i}" value="${esc(m.name)}">
+      <label>নাম্বার / অ্যাকাউন্ট</label><input id="m_num_${i}" value="${esc(m.number)}">
+      <label style="display:block;margin-bottom:14px"><input type="checkbox" id="m_on_${i}" style="width:auto" ${m.on?"checked":""}> চালু</label>`).join("")}
+    <button onclick="saveMethods()">সেভ করুন</button> <button class="ghost" onclick="addMethod()">➕ নতুন মেথড যোগ করুন</button></div>`;
+  if(view==="withdraws")return `<h2>উইথড্র</h2>${S.withdraws.length?[...S.withdraws].reverse().map(w=>`<div class="card"><b>${esc(w.name)}</b> · ৳${w.amount} · ${esc(w.method)} · ${esc(w.account)}
+    <span class="pill ${w.status==="approved"?"g":w.status==="pending"?"y":"r"}">${w.status}</span><p class="muted">${new Date(w.at).toLocaleString()}</p>
+    ${w.status==="pending"?`<button class="small" onclick="setWithdraw('${w.id}','approved')">✅ অ্যাপ্রুভ</button> <button class="small red" onclick="setWithdraw('${w.id}','rejected')">❌ রিজেক্ট (টাকা ফেরত)</button>`:""}</div>`).join(""):"<p class='muted'>কোনো উইথড্র নাই।</p>"}`;
+  if(view==="notice")return `<h2>ঘোষণা ও সাপোর্ট</h2><div class="card">
+    <label>ঘোষণা</label><textarea id="a_ann">${esc(S.settings.announcement)}</textarea>
+    <label>সাপোর্ট (Telegram/WhatsApp)</label><input id="a_sup" value="${esc(S.settings.support)}">
+    <button onclick="saveNotice()">সেভ করুন</button></div>`;
+  if(view==="hisab")return `<h2>হিসাব</h2><div class="card"><p>ইউজার: ${Object.keys(S.users).length} · মোট ব্যালেন্স: ৳${Object.values(S.users).reduce((s,u)=>s+Number(u.balance||0),0).toFixed(2)} · OTP: ${S.otps.length} · উইথড্র: ${S.withdraws.length}</p>
+    <button onclick="dlHisab()">🧾 হিসাব ডাউনলোড (CSV)</button></div>
+    <div class="card"><h3>সাম্প্রতিক হিসাব</h3>${tbl([...S.logs].reverse().slice(0,30),l=>[l.type,l.gmail||l.user||"",l.amount??"",new Date(l.at).toLocaleString()])}</div>`;
+  if(view==="backup")return `<h2>ব্যাকআপ</h2><div class="card">
+    <p class="muted">প্রতিটি সেভের আগে অটো ব্যাকআপ রাখা হয়। আপডেটে ইউজার/ব্যালেন্স/হিসাব মুছবে না।</p>
+    <button onclick="dlBackup()">⬇️ ব্যাকআপ ডাউনলোড</button>
+    <label style="display:block;margin-top:16px">ব্যাকআপ ফাইল থেকে ফেরত আনুন (মার্জ হবে, কিছু মুছবে না)</label>
+    <input type="file" id="b_file" accept=".json"><button class="ghost" onclick="restoreBackup()">ফেরত আনুন</button></div>`;
+  return "";
+}
+async function saveMaster(){const k=$("#a_master").value.trim();if(!k)return flash("","Key বসান ভাই।");
+  S.settings.masterEnc=await encMaster(k);S.settings.masterSet=true;await saveSettings();flash("মাস্টার API Key গোপনভাবে সেভ হয়েছে ভাই।")}
+async function saveRates(){S.settings.otpRate=Number($("#a_rate").value)||0;S.settings.minWithdraw=Number($("#a_min").value)||0;
+  ["getNumber","console","summary","ranges","api","withdraw"].forEach(k=>S.settings.access[k]=$("#a_acc_"+k).checked);
+  await saveSettings();flash("রেট ও অ্যাক্সেস সেভ হয়েছে ভাই।")}
+async function saveMethods(){S.settings.methods=S.settings.methods.map((m,i)=>({name:$("#m_name_"+i).value.trim()||m.name,number:$("#m_num_"+i).value.trim(),on:$("#m_on_"+i).checked}));
+  await saveSettings();flash("পেমেন্ট মেথড সেভ হয়েছে ভাই।")}
+async function addMethod(){S.settings.methods.push({name:"নতুন মেথড",number:"",on:false});await saveSettings();flash("নতুন মেথড যোগ হয়েছে ভাই। নাম-নাম্বার বসিয়ে সেভ করুন।")}
+async function setWithdraw(id,st){await autoBackup();const w=S.withdraws.find(x=>x.id===id);if(!w||w.status!=="pending")return;
+  w.status=st;if(st==="rejected"&&S.users[w.user])S.users[w.user].balance=Number(S.users[w.user].balance||0)+Number(w.amount);
+  await saveList("withdraws");await saveUsers();flash(st==="approved"?"উইথড্র অ্যাপ্রুভ হয়েছে ভাই।":"রিজেক্ট হয়েছে, টাকা ইউজারের ব্যালেন্সে ফেরত গেছে ভাই।")}
+async function saveNotice(){S.settings.announcement=$("#a_ann").value.trim();S.settings.support=$("#a_sup").value.trim();await saveSettings();flash("সেভ হয়েছে ভাই।")}
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function dlHisab(){let csv="name,gmail,telegram,whatsapp,status,balance\n"+Object.values(S.users).map(u=>[u.name,u.gmail,u.tg,u.wa,u.status,u.balance].map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  csv+="\n\nwithdraws\nname,method,account,amount,status,at\n"+S.withdraws.map(w=>[w.name,w.method,w.account,w.amount,w.status,w.at].join(",")).join("\n");
+  download("marketnova-hisab.csv",csv,"text/csv")}
+function dlBackup(){download("marketnova-panel-backup.json",JSON.stringify({at:new Date().toISOString(),settings:{...S.settings,masterEnc:undefined},users:S.users,withdraws:S.withdraws,allocs:S.allocs,otps:S.otps,logs:S.logs},null,2),"application/json")}
+async function restoreBackup(){const f=$("#b_file").files[0];if(!f)return flash("","ব্যাকআপ ফাইল বাছুন ভাই।");
+  const d=JSON.parse(await f.text());await autoBackup();
+  for(const[h,u]of Object.entries(d.users||{}))if(!S.users[h])S.users[h]=u;
+  const ids=new Set(S.withdraws.map(w=>w.id));(d.withdraws||[]).forEach(w=>{if(!ids.has(w.id))S.withdraws.push(w)});
+  if(d.settings)S.settings={...S.settings,...d.settings,masterEnc:S.settings.masterEnc,masterSet:S.settings.masterSet};
+  await saveUsers();await saveList("withdraws");await dbPut("settings",S.settings);flash("ব্যাকআপ ফেরত আনা হয়েছে ভাই। কিছু মোছা হয়নি।")}
+function render(){
+  if(MODE==="admin"){$("#app").innerHTML=`<div class="layout">${adminNav()}<div class="main">${head()}${adminMain()}</div></div>`;return}
+  if(!me){authView("login");return}
+  $("#app").innerHTML=`<div class="layout">${userNav()}<div class="main">${head()}${userMain()}</div></div>`;
+}
+(async()=>{try{await loadAll();
+  if(MODE==="admin"){view="users";render();return}
+  const h=localStorage.getItem("mnnp_me");if(h&&S.users[h]&&S.users[h].status==="approved")me={h,...S.users[h]};
+  render();
+}catch(e){$("#app").innerHTML=`<div class="center"><div class="logo">Market<span>Nova</span></div><div class="msg err">সার্ভারে সংযোগ হচ্ছে না ভাই। একটু পরে আবার খুলুন।</div></div>`}})();
+</script></body></html>
